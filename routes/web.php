@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AnnouncementController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -24,8 +25,11 @@ Route::middleware(['auth', 'verified', 'role:admin'])
         Route::get('/dashboard', function () {
             return view('dashboard');
         })->name('dashboard');
-    });
 
+        // Announcement Management
+        Route::resource('announcements', AnnouncementController::class);
+    });
+    
 // Staff-only routes
 Route::middleware(['auth', 'verified', 'role:staff'])
     ->prefix('staff')
@@ -44,3 +48,10 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+// Public Announcements
+Route::get('/announcements', [AnnouncementController::class, 'publicIndex'])
+    ->name('public.announcements.index');
+
+Route::get('/announcements/{announcement}', [AnnouncementController::class, 'publicShow'])
+    ->name('public.announcements.show');
