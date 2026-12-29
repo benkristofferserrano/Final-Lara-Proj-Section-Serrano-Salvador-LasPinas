@@ -1,6 +1,6 @@
  <x-guest-layout>
     <div class="mb-6 text-center">
-        <h1 class="text-2xl font-bold text-gray-900">Create Your bITs Account</h1>
+        <h1 class="text-2xl font-bold text-gray-900">Create Your BITS Account</h1>
         <p class="mt-2 text-sm text-gray-600">
             Register using your official CarSU email address.
         </p>
@@ -24,6 +24,23 @@
                 autocomplete="name"
             />
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
+        </div>
+
+        <!-- Student Number -->
+        <div class="mt-4">
+            <x-input-label for="student_number" :value="__('Student Number')" />
+            <x-text-input
+                id="student_number"
+                class="block mt-1 w-full"
+                type="text"
+                name="student_number"
+                :value="old('student_number')"
+                placeholder="251-02152"
+                required
+                autocomplete="off"
+            />
+            <p class="mt-1 text-xs text-gray-500">Use the student number printed on your CSU ID (format: XXX-XXXXX).</p>
+            <x-input-error :messages="$errors->get('student_number')" class="mt-2" />
         </div>
 
         <!-- CSU Email -->

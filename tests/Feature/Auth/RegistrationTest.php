@@ -20,6 +20,7 @@ class RegistrationTest extends TestCase
     {
         $response = $this->post('/register', [
             'name' => 'Test User',
+            'student_number' => '251-02152',
             'email' => 'test@carsu.edu.ph',
             'password' => 'password',
             'password_confirmation' => 'password',

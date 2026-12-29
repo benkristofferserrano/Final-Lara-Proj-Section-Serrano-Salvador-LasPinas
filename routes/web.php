@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\EventAttendanceController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StudentHubController;
 use Illuminate\Support\Facades\Route;
 
 // BITS homepage
@@ -31,6 +33,40 @@ Route::get('/dashboard', function () {
     abort(403, 'Unauthorized account role.');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+// Student Hub
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/student-hub', [StudentHubController::class, 'index'])
+        ->name('student-hub.index');
+
+    Route::post('/student-hub/lookup', [StudentHubController::class, 'lookup'])
+        ->middleware('throttle:10,1')
+        ->name('student-hub.lookup');
+
+    Route::get('/student-hub/records/{student}', [StudentHubController::class, 'record'])
+        ->name('student-hub.record');
+});
+
+// Event attendance tools
+Route::middleware(['auth', 'verified'])
+    ->prefix('attendance')
+    ->name('attendance.')
+    ->group(function () {
+        Route::get('/events', [EventAttendanceController::class, 'events'])
+            ->name('events');
+
+        Route::get('/events/create', [EventAttendanceController::class, 'createEvent'])
+            ->name('events.create');
+
+        Route::post('/events', [EventAttendanceController::class, 'storeEvent'])
+            ->name('events.store');
+
+        Route::get('/events/{event}/scanner', [EventAttendanceController::class, 'scanner'])
+            ->name('scanner');
+
+        Route::post('/events/{event}/scan', [EventAttendanceController::class, 'scan'])
+            ->name('scan');
+    });
+
 // Admin routes
 Route::middleware(['auth', 'verified', 'role:admin'])
     ->prefix('admin')
@@ -43,7 +79,6 @@ Route::middleware(['auth', 'verified', 'role:admin'])
         Route::resource('announcements', AnnouncementController::class);
         Route::resource('events', EventController::class);
 
-        // Feedback management
         Route::get('/feedback', [FeedbackController::class, 'index'])
             ->name('feedback.index');
 
@@ -65,7 +100,6 @@ Route::middleware(['auth', 'verified', 'role:staff'])
 
         Route::resource('events', EventController::class);
 
-        // Feedback management
         Route::get('/feedback', [FeedbackController::class, 'index'])
             ->name('feedback.index');
 
@@ -85,14 +119,12 @@ Route::middleware(['auth', 'verified', 'role:student'])
             return view('dashboard');
         })->name('dashboard');
 
-        // Student Events
         Route::get('/events', [EventController::class, 'publicIndex'])
             ->name('events.index');
 
         Route::get('/events/{event}', [EventController::class, 'publicShow'])
             ->name('events.show');
 
-        // Student Feedback
         Route::get('/feedback', [FeedbackController::class, 'studentIndex'])
             ->name('feedback.index');
 

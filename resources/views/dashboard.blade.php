@@ -1,86 +1,58 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
-            Admin Dashboard
-        </h2>
+        <div class="portal-heading-copy">
+            <p class="portal-kicker">BITS MEMBER SPACE</p>
+            <h2 class="text-2xl font-extrabold">Dashboard</h2>
+        </div>
     </x-slot>
 
-    <div class="min-h-screen bg-orange-50 py-10">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <main class="portal-dashboard min-h-screen px-4 py-9 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-7xl">
+            <section class="portal-welcome-panel">
+                <div class="portal-welcome-copy">
+                    <span class="portal-welcome-tag">BUILDERS IN INFORMATION TECHNOLOGY SOCIETY</span>
+                    <h1>Welcome back, {{ auth()->user()->name }}.</h1>
+                    <p>Your BITS workspace for organization updates, activities, and student services.</p>
+                    <div class="portal-welcome-meta"><span class="portal-live-dot"></span>{{ ucfirst(auth()->user()->role) }} account <span class="portal-meta-divider">•</span> Caraga State University</div>
+                </div>
+                <div class="portal-welcome-mark" aria-hidden="true"><span>B</span><small>BITS</small></div>
+            </section>
 
-            <div class="mb-8">
-                <h1 class="text-3xl font-bold text-gray-800">
-                    Welcome to the Admin Dashboard!
-                </h1>
-                <p class="mt-2 text-gray-600">
-                    Manage your student organization activities and information.
-                </p>
+            <div class="portal-section-heading">
+                <div><p class="portal-kicker">YOUR ORGANIZATION</p><h2>Quick access</h2><p>Jump into the tools and information you need.</p></div>
             </div>
 
-            <!-- Summary Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <section class="portal-quick-grid">
+                <a href="{{ route('home') }}" class="portal-quick-card">
+                    <span class="portal-quick-icon">⌂</span><span class="portal-card-arrow">↗</span>
+                    <h3>Organization Home</h3><p>Visit the BITS homepage and explore the latest highlights.</p><span class="portal-card-link">Explore homepage <b>→</b></span>
+                </a>
+                <a href="{{ route('public.announcements.index') }}" class="portal-quick-card">
+                    <span class="portal-quick-icon">▤</span><span class="portal-card-arrow">↗</span>
+                    <h3>Announcements</h3><p>Stay informed about official notices and organization updates.</p><span class="portal-card-link">View announcements <b>→</b></span>
+                </a>
+                @if(in_array(auth()->user()->role, ['admin','staff']))
+                    <a href="{{ route('attendance.events') }}" class="portal-quick-card">
+                        <span class="portal-quick-icon">▦</span><span class="portal-card-arrow">↗</span>
+                        <h3>Event Attendance</h3><p>Manage event attendance and record student time-in and time-out.</p><span class="portal-card-link">Manage attendance <b>→</b></span>
+                    </a>
+                @endif
+                @if(auth()->user()->role === 'student')
+                    <a href="{{ route('student-hub.index') }}" class="portal-quick-card">
+                        <span class="portal-quick-icon">◎</span><span class="portal-card-arrow">↗</span>
+                        <h3>Student Hub</h3><p>Review your participation and event attendance history.</p><span class="portal-card-link">Open student hub <b>→</b></span>
+                    </a>
+                @endif
+                <a href="{{ route('profile.edit') }}" class="portal-quick-card">
+                    <span class="portal-quick-icon">◉</span><span class="portal-card-arrow">↗</span>
+                    <h3>Profile Settings</h3><p>Review your account information and update your profile.</p><span class="portal-card-link">Manage profile <b>→</b></span>
+                </a>
+            </section>
 
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-orange-100">
-                    <p class="text-gray-500 text-sm">Announcements</p>
-                    <h3 class="text-3xl font-bold text-orange-600 mt-2">0</h3>
-                </div>
-
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-orange-100">
-                    <p class="text-gray-500 text-sm">Upcoming Events</p>
-                    <h3 class="text-3xl font-bold text-orange-600 mt-2">0</h3>
-                </div>
-
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-orange-100">
-                    <p class="text-gray-500 text-sm">Projects</p>
-                    <h3 class="text-3xl font-bold text-orange-600 mt-2">0</h3>
-                </div>
-
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-orange-100">
-                    <p class="text-gray-500 text-sm">Feedback Submissions</p>
-                    <h3 class="text-3xl font-bold text-orange-600 mt-2">0</h3>
-                </div>
-
-            </div>
-
-            <!-- Quick Access -->
-            <div class="mt-10 bg-white p-8 rounded-xl shadow-sm border border-orange-100">
-                <h3 class="text-xl font-bold text-gray-800 mb-4">
-                    Quick Access
-                </h3>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <div class="p-4 bg-orange-50 rounded-lg">
-                        <h4 class="font-semibold text-gray-800">Announcements</h4>
-                        <p class="text-sm text-gray-600 mt-1">Manage organization announcements.</p>
-                    </div>
-
-                    <div class="p-4 bg-orange-50 rounded-lg">
-                        <h4 class="font-semibold text-gray-800">Events & Activities</h4>
-                        <p class="text-sm text-gray-600 mt-1">Organize upcoming activities.</p>
-                    </div>
-
-                    <div class="p-4 bg-orange-50 rounded-lg">
-                        <h4 class="font-semibold text-gray-800">Projects</h4>
-                        <p class="text-sm text-gray-600 mt-1">Track organization projects.</p>
-                    </div>
-
-                    <div class="p-4 bg-orange-50 rounded-lg">
-                        <h4 class="font-semibold text-gray-800">Lost & Found</h4>
-                        <p class="text-sm text-gray-600 mt-1">Manage reported lost and found items.</p>
-                    </div>
-
-                    <div class="p-4 bg-orange-50 rounded-lg">
-                        <h4 class="font-semibold text-gray-800">Feedback & Grievances</h4>
-                        <p class="text-sm text-gray-600 mt-1">Review submitted feedback.</p>
-                    </div>
-
-                    <div class="p-4 bg-orange-50 rounded-lg">
-                        <h4 class="font-semibold text-gray-800">User Management</h4>
-                        <p class="text-sm text-gray-600 mt-1">Manage system accounts.</p>
-                    </div>
-                </div>
-            </div>
-
+            <section class="portal-dashboard-note">
+                <div class="portal-note-icon">✦</div><div><h3>Built for the BITS community</h3><p>One space for communication, participation, and the work that brings our organization together.</p></div>
+                <span class="portal-note-year">A.Y. 2026–2027</span>
+            </section>
         </div>
-    </div>
+    </main>
 </x-app-layout>

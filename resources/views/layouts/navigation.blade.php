@@ -1,224 +1,177 @@
-
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
-
+<nav class="bits-top-nav" x-data="{ open: false, aboutOpen: false, updatesOpen: false, accountOpen: false }">
     @php
-        $role = Auth::user()->role;
+        $role = auth()->user()->role;
     @endphp
 
-    <!-- Desktop Navigation -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16">
+    <div class="bits-nav-inner">
 
-            <div class="flex">
-                <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-orange-600" />
-                    </a>
+        {{-- BITS Logo and Brand --}}
+        <a href="{{ route('home') }}" class="bits-nav-brand">
+            <img src="{{ asset('images/bits-logo.png') }}" alt="BITS logo">
+            <span>
+                <b>BITS</b>
+                <small>OFFICIAL PORTAL</small>
+            </span>
+        </a>
+
+        {{-- Desktop Navigation --}}
+        <div class="bits-nav-links">
+
+            <a class="{{ request()->routeIs('home') ? 'is-active' : '' }}"
+               href="{{ route('home') }}">
+                Home
+            </a>
+
+            <div class="bits-nav-dropdown">
+                <button type="button" @click="aboutOpen = !aboutOpen">
+                    About <span>⌄</span>
+                </button>
+
+                <div class="bits-nav-dropdown-menu"
+                     x-show="aboutOpen"
+                     @click.outside="aboutOpen = false"
+                     x-cloak>
+                    <a href="{{ route('home') }}#about">About BITS</a>
                 </div>
+            </div>
 
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+            <div class="bits-nav-dropdown">
+                <button type="button" @click="updatesOpen = !updatesOpen">
+                    Updates &amp; Activities <span>⌄</span>
+                </button>
 
-                    <x-nav-link :href="route('dashboard')"
-                        :active="request()->routeIs('dashboard')">
-                        Dashboard
-                    </x-nav-link>
-
-                    <x-nav-link :href="route('home')"
-                        :active="request()->routeIs('home')">
-                        Home
-                    </x-nav-link>
-
-                    <x-nav-link :href="route('public.announcements.index')"
-                        :active="request()->routeIs('public.announcements.*')">
-                        Announcements
-                    </x-nav-link>
+                <div class="bits-nav-dropdown-menu"
+                     x-show="updatesOpen"
+                     @click.outside="updatesOpen = false"
+                     x-cloak>
+                    <a href="{{ route('public.announcements.index') }}">Announcements</a>
 
                     @if ($role === 'student')
-                        <x-nav-link :href="route('student.events.index')"
-                            :active="request()->routeIs('student.events.*')">
-                            Events
-                        </x-nav-link>
-
-                        <x-nav-link :href="route('student.feedback.index')"
-                            :active="request()->routeIs('student.feedback.*')">
-                            Feedback
-                        </x-nav-link>
+                        <a href="{{ route('student.events.index') }}">Events</a>
+                    @elseif (in_array($role, ['admin', 'staff']))
+                        <a href="{{ route($role . '.events.index') }}">Manage Events</a>
                     @endif
-
-                    @if ($role === 'admin')
-                        <x-nav-link :href="route('admin.events.index')"
-                            :active="request()->routeIs('admin.events.*')">
-                            Manage Events
-                        </x-nav-link>
-
-                        <x-nav-link :href="route('admin.feedback.index')"
-                            :active="request()->routeIs('admin.feedback.*')">
-                            Student Feedback
-                        </x-nav-link>
-                    @endif
-
-                    @if ($role === 'staff')
-                        <x-nav-link :href="route('staff.events.index')"
-                            :active="request()->routeIs('staff.events.*')">
-                            Manage Events
-                        </x-nav-link>
-
-                        <x-nav-link :href="route('staff.feedback.index')"
-                            :active="request()->routeIs('staff.feedback.*')">
-                            Student Feedback
-                        </x-nav-link>
-                    @endif
-
                 </div>
             </div>
 
-            <!-- User Dropdown -->
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
-                <x-dropdown align="right" width="48">
-
-                    <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition">
-                            <div>
-                                {{ Auth::user()->name }}
-                                ({{ ucfirst($role) }})
-                            </div>
-
-                            <div class="ms-1">
-                                <svg class="fill-current h-4 w-4"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd"
-                                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                        clip-rule="evenodd"/>
-                                </svg>
-                            </div>
-                        </button>
-                    </x-slot>
-
-                    <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
-                            Profile
-                        </x-dropdown-link>
-
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-
-                            <x-dropdown-link :href="route('logout')"
-                                onclick="event.preventDefault(); this.closest('form').submit();">
-                                Log Out
-                            </x-dropdown-link>
-                        </form>
-                    </x-slot>
-
-                </x-dropdown>
-            </div>
-
-            <!-- Mobile Menu Button -->
-            <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open"
-                    class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none transition">
-
-                    <svg class="h-6 w-6" stroke="currentColor" fill="none"
-                        viewBox="0 0 24 24">
-                        <path :class="{'hidden': open, 'inline-flex': ! open}"
-                            class="inline-flex" stroke-linecap="round"
-                            stroke-linejoin="round" stroke-width="2"
-                            d="M4 6h16M4 12h16M4 18h16"/>
-
-                        <path :class="{'hidden': ! open, 'inline-flex': open}"
-                            class="hidden" stroke-linecap="round"
-                            stroke-linejoin="round" stroke-width="2"
-                            d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- Mobile Navigation -->
-    <div :class="{'block': open, 'hidden': ! open}"
-        class="hidden sm:hidden">
-
-        <div class="pt-2 pb-3 space-y-1">
-
-            <x-responsive-nav-link :href="route('dashboard')">
-                Dashboard
-            </x-responsive-nav-link>
-
-            <x-responsive-nav-link :href="route('home')">
-                Home
-            </x-responsive-nav-link>
-
-            <x-responsive-nav-link :href="route('public.announcements.index')">
-                Announcements
-            </x-responsive-nav-link>
+            <a href="{{ route('home') }}#feedback">Feedback</a>
 
             @if ($role === 'student')
-                <x-responsive-nav-link :href="route('student.events.index')">
-                    Events
-                </x-responsive-nav-link>
-
-                <x-responsive-nav-link :href="route('student.feedback.index')">
-                    Feedback
-                </x-responsive-nav-link>
-            @endif
-
-            @if ($role === 'admin')
-                <x-responsive-nav-link :href="route('admin.events.index')">
-                    Manage Events
-                </x-responsive-nav-link>
-
-                <x-responsive-nav-link :href="route('admin.feedback.index')">
-                    Student Feedback
-                </x-responsive-nav-link>
-            @endif
-
-            @if ($role === 'staff')
-                <x-responsive-nav-link :href="route('staff.events.index')">
-                    Manage Events
-                </x-responsive-nav-link>
-
-                <x-responsive-nav-link :href="route('staff.feedback.index')">
-                    Student Feedback
-                </x-responsive-nav-link>
+                <a href="{{ route('student.feedback.index') }}">My Feedback</a>
+            @elseif (in_array($role, ['admin', 'staff']))
+                <a href="{{ route($role . '.feedback.index') }}">Student Feedback</a>
             @endif
 
         </div>
 
-        <div class="pt-4 pb-1 border-t border-gray-200">
+        {{-- Desktop Actions --}}
+        <div class="bits-nav-actions">
 
-            <div class="px-4">
-                <div class="font-medium text-base text-gray-800">
-                    {{ Auth::user()->name }}
-                </div>
+            <a class="bits-account-button"
+               style="display:inline-flex;align-items:center;text-decoration:none"
+               href="{{ route('student-hub.index') }}">
+                Student Hub
+            </a>
 
-                <div class="font-medium text-sm text-gray-500">
-                    {{ Auth::user()->email }}
-                </div>
+            @if (request()->routeIs('home'))
+                <button class="bits-theme-button"
+                        type="button"
+                        data-theme-toggle
+                        aria-label="Toggle dark mode"
+                        title="Toggle dark mode">
+                    <span data-theme-icon aria-hidden="true">☼</span>
+                </button>
+            @else
+                <button class="portal-theme-toggle"
+                        type="button"
+                        data-theme-toggle
+                        aria-label="Switch theme"
+                        title="Switch theme">
+                    <span data-theme-icon aria-hidden="true">☾</span>
+                    <span class="portal-theme-label">Dark mode</span>
+                </button>
+            @endif
 
-                <div class="font-medium text-sm text-gray-500">
-                    Role: {{ ucfirst($role) }}
+            <div class="bits-account-wrap">
+                <button class="bits-account-button"
+                        type="button"
+                        @click="accountOpen = !accountOpen">
+                    My Account
+                </button>
+
+                <div class="bits-account-menu"
+                     x-show="accountOpen"
+                     @click.outside="accountOpen = false"
+                     x-cloak>
+
+                    <a href="{{ route('dashboard') }}">Dashboard</a>
+                    <a href="{{ route('profile.edit') }}">Profile Settings</a>
+                    <a href="{{ route('student-hub.index') }}">Student Hub</a>
+
+                    @if (in_array($role, ['admin', 'staff']))
+                        <a href="{{ route('attendance.events') }}">Event Attendance</a>
+                    @endif
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit">Log Out</button>
+                    </form>
+
                 </div>
             </div>
 
-            <div class="mt-3 space-y-1">
-
-                <x-responsive-nav-link :href="route('profile.edit')">
-                    Profile
-                </x-responsive-nav-link>
-
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-
-                    <x-responsive-nav-link :href="route('logout')"
-                        onclick="event.preventDefault(); this.closest('form').submit();">
-                        Log Out
-                    </x-responsive-nav-link>
-                </form>
-
-            </div>
         </div>
+
+        {{-- Mobile Menu Button --}}
+        <button class="bits-mobile-toggle"
+                type="button"
+                @click="open = !open"
+                :aria-expanded="open"
+                aria-label="Toggle navigation">
+            <span x-show="!open">☰</span>
+            <span x-show="open" x-cloak>✕</span>
+        </button>
+
     </div>
 
+    {{-- Mobile Navigation --}}
+    <div class="bits-mobile-nav" x-show="open" x-cloak>
+
+        <a href="{{ route('home') }}">Home</a>
+        <a href="{{ route('home') }}#about">About BITS</a>
+        <a href="{{ route('public.announcements.index') }}">Announcements</a>
+
+        @if ($role === 'student')
+            <a href="{{ route('student.events.index') }}">Events</a>
+            <a href="{{ route('student.feedback.index') }}">My Feedback</a>
+        @elseif (in_array($role, ['admin', 'staff']))
+            <a href="{{ route($role . '.events.index') }}">Manage Events</a>
+            <a href="{{ route($role . '.feedback.index') }}">Student Feedback</a>
+        @endif
+
+        <a href="{{ route('home') }}#feedback">Feedback</a>
+        <a href="{{ route('student-hub.index') }}">Student Hub</a>
+        <a href="{{ route('dashboard') }}">Dashboard</a>
+        <a href="{{ route('profile.edit') }}">Profile Settings</a>
+
+        @if (in_array($role, ['admin', 'staff']))
+            <a href="{{ route('attendance.events') }}">Event Attendance</a>
+        @endif
+
+        @if (!request()->routeIs('home'))
+            <button class="portal-theme-toggle"
+                    type="button"
+                    data-theme-toggle
+                    aria-label="Switch theme">
+                <span data-theme-icon aria-hidden="true">☾</span>
+                <span class="portal-theme-label">Dark mode</span>
+            </button>
+        @endif
+
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit">Log Out</button>
+        </form>
+
+    </div>
 </nav>
