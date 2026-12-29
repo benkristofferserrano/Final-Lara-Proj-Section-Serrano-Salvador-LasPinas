@@ -16,10 +16,18 @@
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
+        <div class="auth-form-actions mt-6">
+            <a class="auth-text-link" href="{{ route('login') }}">← Back to Log in</a>
+            <x-primary-button class="auth-submit-button">
                 {{ __('Email Password Reset Link') }}
             </x-primary-button>
         </div>
     </form>
+
+    @if (Route::has('register'))
+        <div class="auth-switch-panel auth-switch-panel--compact">
+            <span>New to BITS?</span>
+            <a class="auth-outline-link" href="{{ route('register') }}">Create an account <span aria-hidden="true">→</span></a>
+        </div>
+    @endif
 </x-guest-layout>
