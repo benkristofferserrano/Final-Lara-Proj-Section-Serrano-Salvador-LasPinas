@@ -15,7 +15,6 @@
                     <p>Your BITS workspace for organization updates, activities, and student services.</p>
                     <div class="portal-welcome-meta"><span class="portal-live-dot"></span>{{ ucfirst(auth()->user()->role) }} account <span class="portal-meta-divider">•</span> Caraga State University</div>
                 </div>
-                <div class="portal-welcome-mark" aria-hidden="true"><span>B</span><small>BITS</small></div>
             </section>
 
             <div class="portal-section-heading">

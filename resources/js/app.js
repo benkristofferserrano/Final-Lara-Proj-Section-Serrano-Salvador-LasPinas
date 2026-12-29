@@ -11,13 +11,14 @@ const applyTheme = (theme) => {
     document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
         const icon = button.querySelector('[data-theme-icon]');
         const label = button.querySelector('.portal-theme-label');
-        const actionLabel = selected === 'dark' ? 'Light Mode' : 'Dark Mode';
+        const activeModeLabel = selected === 'dark' ? 'Dark Mode' : 'Light Mode';
+        const nextModeLabel = selected === 'dark' ? 'Light Mode' : 'Dark Mode';
 
-        // Show the mode the user can switch to: sun for Light Mode, moon for Dark Mode.
-        if (icon) icon.textContent = selected === 'dark' ? '☀' : '☾';
-        if (label) label.textContent = actionLabel;
-        button.setAttribute('aria-label', `Switch to ${actionLabel.toLowerCase()}`);
-        button.setAttribute('title', actionLabel);
+        // Display the active theme, using the matching moon/sun icon.
+        if (icon) icon.textContent = selected === 'dark' ? '☾' : '☀';
+        if (label) label.textContent = activeModeLabel;
+        button.setAttribute('aria-label', `${activeModeLabel} is active. Switch to ${nextModeLabel.toLowerCase()}`);
+        button.setAttribute('title', `${activeModeLabel} is active`);
         button.setAttribute('aria-pressed', selected === 'dark' ? 'true' : 'false');
     });
 };

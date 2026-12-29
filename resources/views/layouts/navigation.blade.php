@@ -29,8 +29,8 @@
 
         <div class="bits-nav-actions">
             <button class="portal-theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
-                <span data-theme-icon aria-hidden="true">☾</span>
-                <span class="portal-theme-label">Dark Mode</span>
+                <span data-theme-icon aria-hidden="true">☀</span>
+                <span class="portal-theme-label">Light Mode</span>
             </button>
             @auth
                 <div class="bits-account-wrap">
@@ -79,7 +79,7 @@
             <a href="{{ route('login') }}">My Account</a>
         @endauth
         <button class="portal-theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
-            <span data-theme-icon aria-hidden="true">☾</span><span class="portal-theme-label">Dark Mode</span>
+            <span data-theme-icon aria-hidden="true">☀</span><span class="portal-theme-label">Light Mode</span>
         </button>
     </div>
 </nav>
