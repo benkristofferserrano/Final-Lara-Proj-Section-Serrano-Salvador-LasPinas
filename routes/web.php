@@ -63,9 +63,14 @@ Route::get('/dashboard', function () {
     abort(403, 'Unauthorized account role.');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// Student Hub - students can view their own event attendance
-Route::middleware(['auth', 'verified', 'role:student'])->group(function () {
+// Student Hub - students can view their own record; staff/admin can look up students.
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/student-hub', [StudentHubController::class, 'index'])->name('student-hub.index');
+    Route::post('/student-hub/lookup', [StudentHubController::class, 'lookup'])
+        ->middleware('throttle:10,1')
+        ->name('student-hub.lookup');
+    Route::get('/student-hub/records/{student}', [StudentHubController::class, 'record'])
+        ->name('student-hub.record');
 });
 
 // Event attendance tools - admin/staff only

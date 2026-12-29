@@ -1,12 +1,58 @@
 <x-app-layout>
-    <x-slot name="header"><h2 class="text-xl font-semibold text-gray-800">BITS Dashboard</h2></x-slot>
-    <main class="min-h-screen bg-[#F8F6F0] px-4 py-10"><div class="mx-auto max-w-6xl">
-        <div class="rounded-3xl bg-[#171717] p-8 text-white"><p class="text-sm font-bold uppercase tracking-widest text-orange-400">Builders in Information Technology Society</p><h1 class="mt-2 text-3xl font-extrabold">Welcome, {{ auth()->user()->name }}</h1><p class="mt-2 text-gray-300">Manage and explore the BITS organization portal.</p></div>
-        <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <a href="{{ route('home') }}" class="rounded-2xl bg-white p-6 shadow-sm"><h3 class="font-bold">Home</h3><p class="mt-2 text-sm text-gray-500">Return to the BITS homepage.</p></a>
-            <a href="{{ route('public.announcements.index') }}" class="rounded-2xl bg-white p-6 shadow-sm"><h3 class="font-bold">Announcements</h3><p class="mt-2 text-sm text-gray-500">Read organization updates.</p></a>
-            @if(in_array(auth()->user()->role, ['admin','staff']))<a href="{{ route('attendance.events') }}" class="rounded-2xl bg-white p-6 shadow-sm"><h3 class="font-bold">Event Attendance</h3><p class="mt-2 text-sm text-gray-500">Create events and scan student ID QR codes.</p></a>@endif
-            @if(auth()->user()->role === 'student')<a href="{{ route('student-hub.index') }}" class="rounded-2xl bg-white p-6 shadow-sm"><h3 class="font-bold">Student Hub</h3><p class="mt-2 text-sm text-gray-500">View your event attendance history.</p></a>@endif
+    <x-slot name="header">
+        <div class="portal-heading-copy">
+            <p class="portal-kicker">BITS MEMBER SPACE</p>
+            <h2 class="text-2xl font-extrabold">Dashboard</h2>
         </div>
-    </div></main>
+    </x-slot>
+
+    <main class="portal-dashboard min-h-screen px-4 py-9 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-7xl">
+            <section class="portal-welcome-panel">
+                <div class="portal-welcome-copy">
+                    <span class="portal-welcome-tag">BUILDERS IN INFORMATION TECHNOLOGY SOCIETY</span>
+                    <h1>Welcome back, {{ auth()->user()->name }}.</h1>
+                    <p>Your BITS workspace for organization updates, activities, and student services.</p>
+                    <div class="portal-welcome-meta"><span class="portal-live-dot"></span>{{ ucfirst(auth()->user()->role) }} account <span class="portal-meta-divider">•</span> Caraga State University</div>
+                </div>
+                <div class="portal-welcome-mark" aria-hidden="true"><span>B</span><small>BITS</small></div>
+            </section>
+
+            <div class="portal-section-heading">
+                <div><p class="portal-kicker">YOUR ORGANIZATION</p><h2>Quick access</h2><p>Jump into the tools and information you need.</p></div>
+            </div>
+
+            <section class="portal-quick-grid">
+                <a href="{{ route('home') }}" class="portal-quick-card">
+                    <span class="portal-quick-icon">⌂</span><span class="portal-card-arrow">↗</span>
+                    <h3>Organization Home</h3><p>Visit the BITS homepage and explore the latest highlights.</p><span class="portal-card-link">Explore homepage <b>→</b></span>
+                </a>
+                <a href="{{ route('public.announcements.index') }}" class="portal-quick-card">
+                    <span class="portal-quick-icon">▤</span><span class="portal-card-arrow">↗</span>
+                    <h3>Announcements</h3><p>Stay informed about official notices and organization updates.</p><span class="portal-card-link">View announcements <b>→</b></span>
+                </a>
+                @if(in_array(auth()->user()->role, ['admin','staff']))
+                    <a href="{{ route('attendance.events') }}" class="portal-quick-card">
+                        <span class="portal-quick-icon">▦</span><span class="portal-card-arrow">↗</span>
+                        <h3>Event Attendance</h3><p>Manage event attendance and record student time-in and time-out.</p><span class="portal-card-link">Manage attendance <b>→</b></span>
+                    </a>
+                @endif
+                @if(auth()->user()->role === 'student')
+                    <a href="{{ route('student-hub.index') }}" class="portal-quick-card">
+                        <span class="portal-quick-icon">◎</span><span class="portal-card-arrow">↗</span>
+                        <h3>Student Hub</h3><p>Review your participation and event attendance history.</p><span class="portal-card-link">Open student hub <b>→</b></span>
+                    </a>
+                @endif
+                <a href="{{ route('profile.edit') }}" class="portal-quick-card">
+                    <span class="portal-quick-icon">◉</span><span class="portal-card-arrow">↗</span>
+                    <h3>Profile Settings</h3><p>Review your account information and update your profile.</p><span class="portal-card-link">Manage profile <b>→</b></span>
+                </a>
+            </section>
+
+            <section class="portal-dashboard-note">
+                <div class="portal-note-icon">✦</div><div><h3>Built for the BITS community</h3><p>One space for communication, participation, and the work that brings our organization together.</p></div>
+                <span class="portal-note-year">A.Y. 2026–2027</span>
+            </section>
+        </div>
+    </main>
 </x-app-layout>

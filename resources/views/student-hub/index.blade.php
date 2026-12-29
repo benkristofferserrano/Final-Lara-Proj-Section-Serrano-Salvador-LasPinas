@@ -1,42 +1,97 @@
 <x-app-layout>
-    <x-slot name="header"><h2 class="text-xl font-semibold text-gray-800">Student Hub</h2></x-slot>
-    <main class="min-h-screen bg-[#F8F6F0] px-4 py-10 sm:px-6">
-        <div class="mx-auto max-w-7xl">
-            <div class="mb-8 rounded-3xl bg-[#171717] p-8 text-white shadow-lg">
-                <p class="text-sm font-bold uppercase tracking-[.25em] text-orange-400">BITS Student Hub</p>
-                <h1 class="mt-2 text-3xl font-extrabold">Welcome, {{ auth()->user()->name }}</h1>
-                <p class="mt-2 text-gray-300">View your participation and attendance records for BITS events.</p>
-                <div class="mt-5 inline-flex rounded-full bg-white/10 px-4 py-2 text-sm">Student ID: <strong class="ml-2">{{ auth()->user()->student_number ?: 'Not added yet' }}</strong></div>
+    <main class="student-hub-page min-h-[calc(100vh-80px)] px-4 py-12 sm:px-6">
+        <div class="student-hub-lookup-wrap mx-auto w-full max-w-4xl">
+            <div class="student-hub-intro mx-auto mb-8 max-w-2xl text-center">
+                <span class="student-hub-eyebrow"><span aria-hidden="true">✳</span> Official Student Portal</span>
+                <h1>CCIS Student Hub</h1>
+                <p>Access your real-time college-level clearances, event attendance logs, payment transaction receipts, and equipment borrow status.</p>
             </div>
-            <section class="mb-6 flex flex-col items-center gap-4 rounded-2xl border border-orange-100 bg-white p-6 text-center shadow-sm sm:flex-row sm:text-left">
-                <div class="rounded-xl bg-gray-50 p-3"><div id="student-id-qr" aria-label="Demo student ID QR code"></div></div>
-                <div><p class="text-xs font-bold uppercase tracking-widest text-orange-600">Demo ID QR Code</p><h2 class="mt-1 text-lg font-bold">{{ auth()->user()->student_number }}</h2><p class="mt-1 max-w-xl text-sm text-gray-500">Show this sample QR code to authorized BITS staff during a participating event. It contains only your registered student number for this academic prototype.</p></div>
+
+            <section class="student-hub-lookup-card mx-auto max-w-2xl" aria-labelledby="student-lookup-title">
+                <div class="student-hub-card-heading">
+                    <span class="student-hub-card-icon" aria-hidden="true">⌕</span>
+                    <div>
+                        <h2 id="student-lookup-title">Look Up Student Record</h2>
+                        <p>Enter the student ID and last name registered in the portal.</p>
+                    </div>
+                </div>
+
+                @if ($errors->has('student_lookup'))
+                    <div class="student-hub-error" role="alert">{{ $errors->first('student_lookup') }}</div>
+                @endif
+
+                <form method="POST" action="{{ route('student-hub.lookup') }}" class="student-hub-form">
+                    @csrf
+                    <label class="student-hub-field">
+                        <span><span aria-hidden="true">▣</span> Student ID Number</span>
+                        <input
+                            type="text"
+                            name="student_number"
+                            value="{{ old('student_number') }}"
+                            placeholder="e.g., 261-12345"
+                            inputmode="numeric"
+                            autocomplete="off"
+                            maxlength="30"
+                            required
+                            aria-describedby="student-id-hint"
+                        >
+                        <small id="student-id-hint">Format: 000-00000</small>
+                        @error('student_number') <small class="student-hub-field-error">{{ $message }}</small> @enderror
+                    </label>
+                    <label class="student-hub-field">
+                        <span><span aria-hidden="true">♙</span> Student Last Name</span>
+                        <input
+                            type="text"
+                            name="last_name"
+                            placeholder="e.g., Dela Cruz"
+                            autocomplete="family-name"
+                            maxlength="100"
+                            required
+                        >
+                        <small>Use the surname as registered in the student account.</small>
+                        @error('last_name') <small class="student-hub-field-error">{{ $message }}</small> @enderror
+                    </label>
+                    <button type="submit" class="student-hub-submit"><span aria-hidden="true">⌕</span> Look Up Student Record</button>
+                </form>
+
+                @if (auth()->user()->role === 'staff' || auth()->user()->role === 'admin')
+                    <p class="student-hub-staff-note"><span aria-hidden="true">✦</span> Staff and administrators can use this form to check any registered student record.</p>
+                @else
+                    <p class="student-hub-staff-note"><span aria-hidden="true">ⓘ</span> For your privacy, student accounts can only view their own record.</p>
+                @endif
             </section>
-            <div class="grid gap-5 sm:grid-cols-2">
-                <div class="rounded-2xl border border-orange-100 bg-white p-6 shadow-sm"><p class="text-sm text-gray-500">Events with Time In</p><p class="mt-2 text-4xl font-extrabold text-orange-600">{{ $totalEvents }}</p></div>
-                <div class="rounded-2xl border border-orange-100 bg-white p-6 shadow-sm"><p class="text-sm text-gray-500">Completed Attendance</p><p class="mt-2 text-4xl font-extrabold text-orange-600">{{ $completedEvents }}</p></div>
-            </div>
-            <section class="mt-8 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-                <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-xl font-bold">My Event Attendance</h2><p class="mt-1 text-sm text-gray-500">Your attendance is recorded by authorized BITS staff when they scan your ID.</p></div><span class="rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700">Student view</span></div>
-                <div class="mt-6 overflow-x-auto"><table class="w-full min-w-[650px] text-left text-sm"><thead class="border-b text-xs uppercase text-gray-500"><tr><th class="py-3 pr-4">Event</th><th class="py-3 pr-4">Date</th><th class="py-3 pr-4">Time In</th><th class="py-3 pr-4">Time Out</th><th class="py-3">Status</th></tr></thead><tbody class="divide-y">
-                @forelse($attendances as $attendance)
-                    <tr><td class="py-4 pr-4 font-semibold text-gray-800">{{ $attendance->event->title }}</td><td class="py-4 pr-4">{{ $attendance->event->starts_at->format('M d, Y') }}</td><td class="py-4 pr-4">{{ $attendance->time_in?->format('h:i A') ?? '—' }}</td><td class="py-4 pr-4">{{ $attendance->time_out?->format('h:i A') ?? '—' }}</td><td class="py-4">@if($attendance->time_out)<span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">Completed</span>@elseif($attendance->time_in)<span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">Time In only</span>@else<span class="text-gray-400">Pending</span>@endif</td></tr>
-                @empty
-                    <tr><td colspan="5" class="py-10 text-center text-gray-500">You don't have any event attendance records yet.</td></tr>
-                @endforelse
-                </tbody></table></div>
-                <div class="mt-5">{{ $attendances->links() }}</div>
-            </section>
-            <p class="mt-5 text-xs text-gray-500">This is an academic prototype. QR scanning uses the student number registered in this BITS system and is not connected to CSU's official ID database.</p>
         </div>
     </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const target = document.getElementById('student-id-qr');
-    if (target && window.QRCode) {
-        new QRCode(target, { text: @json(auth()->user()->student_number), width: 150, height: 150, colorDark: '#171717', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
-    }
-});
-</script>
+
+    <style>
+        .student-hub-page{background:radial-gradient(ellipse at 50% 38%,rgba(244,157,83,.10),transparent 48%),var(--portal-bg);color:var(--portal-text)}
+        .student-hub-intro{padding-top:2px}
+        .student-hub-eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #f5d9c2;border-radius:999px;background:#fff3e9;color:#d66b19;font-size:11px;font-weight:800;letter-spacing:.02em}
+        .student-hub-intro h1{margin:13px 0 7px;color:var(--portal-text);font-size:clamp(29px,4vw,39px);font-weight:900;letter-spacing:-.045em;line-height:1.12}
+        .student-hub-intro p{max-width:570px;margin:0 auto;color:var(--portal-muted);font-size:14px;line-height:1.7}
+        .student-hub-lookup-card{padding:25px 27px 22px;border:1px solid var(--portal-line);border-radius:22px;background:var(--portal-surface);box-shadow:var(--portal-shadow)}
+        .student-hub-card-heading{display:flex;align-items:center;gap:12px;margin-bottom:21px}
+        .student-hub-card-icon{display:grid;width:42px;height:42px;flex:none;place-items:center;border:1px solid #f5dfcc;border-radius:13px;background:var(--portal-accent-soft);color:var(--portal-accent);font-size:23px}
+        .student-hub-card-heading h2{margin:0;color:var(--portal-text);font-size:16px;font-weight:850}
+        .student-hub-card-heading p{margin:3px 0 0;color:var(--portal-muted);font-size:11px}
+        .student-hub-form{display:grid;grid-template-columns:1fr 1fr;gap:15px 13px}
+        .student-hub-field{display:flex;min-width:0;flex-direction:column;gap:7px}
+        .student-hub-field>span{color:var(--portal-text);font-size:11px;font-weight:800}
+        .student-hub-field>span span{margin-right:5px;color:var(--portal-accent)}
+        .student-hub-field input{width:100%;height:45px;border:1px solid var(--portal-line);border-radius:8px;background:var(--portal-surface);padding:0 13px;color:var(--portal-text);font-size:12px;outline:none;transition:border-color .18s,box-shadow .18s}
+        .student-hub-field input:focus{border-color:var(--portal-accent);box-shadow:0 0 0 3px rgba(232,117,24,.12)}
+        .student-hub-field input::placeholder{color:var(--portal-muted);opacity:.8}
+        .student-hub-field small{color:var(--portal-muted);font-size:10px}
+        .student-hub-field .student-hub-field-error{color:#dc4545}
+        .student-hub-submit{grid-column:1/-1;display:flex;min-height:45px;align-items:center;justify-content:center;gap:8px;border:0;border-radius:8px;background:linear-gradient(100deg,#f5a66f,#e9771d);color:white;font-size:12px;font-weight:850;box-shadow:0 5px 13px rgba(223,112,31,.16);cursor:pointer;transition:transform .18s,filter .18s}
+        .student-hub-submit:hover{filter:brightness(1.03);transform:translateY(-1px)}
+        .student-hub-submit span{font-size:18px}
+        .student-hub-staff-note{margin:16px 0 0;color:var(--portal-muted);font-size:10px;text-align:center}
+        .student-hub-staff-note span{color:var(--portal-accent)}
+        .student-hub-error{margin-bottom:15px;border:1px solid #f2b7b7;border-radius:9px;background:#fff0f0;padding:10px 12px;color:#b42323;font-size:12px}
+        html[data-theme="dark"] .student-hub-eyebrow{border-color:#65442e;background:#35271f;color:#ffad69}
+        html[data-theme="dark"] .student-hub-card-icon{border-color:#60442f}
+        html[data-theme="dark"] .student-hub-error{border-color:#713b3b;background:#3b2222;color:#ffb4b4}
+        @media(max-width:620px){.student-hub-page{padding-top:38px}.student-hub-lookup-card{padding:20px 17px}.student-hub-form{grid-template-columns:1fr;gap:13px}.student-hub-submit{grid-column:1}.student-hub-intro p{font-size:12px}}
+    </style>
 </x-app-layout>

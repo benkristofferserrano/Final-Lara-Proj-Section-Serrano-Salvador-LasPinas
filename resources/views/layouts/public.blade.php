@@ -4,12 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Announcements') | {{ config('app.name', 'School Organization Portal') }}</title>
+    <title>@yield('title', 'Announcements') | {{ config('app.name', 'BITS Official Portal') }}</title>
+    <script>(() => { try { const saved = localStorage.getItem('bits-theme'); document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) { document.documentElement.dataset.theme = 'light'; } })();</script>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-orange-50 font-sans antialiased text-gray-800">
+<body class="min-h-screen bg-orange-50 font-sans antialiased text-gray-800 portal-public">
     <header class="border-b border-orange-100 bg-white">
         <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
             <a href="{{ url('/') }}" class="text-lg font-bold text-orange-700">
@@ -23,6 +24,7 @@
                     Announcements
                 </a>
 
+                <button type="button" class="portal-theme-toggle" data-theme-toggle aria-label="Switch theme"><span data-theme-icon>☾</span><span class="portal-theme-label">Dark Mode</span></button>
                 @auth
                     <a href="{{ route('dashboard') }}" class="text-gray-600 hover:text-orange-700">
                         Dashboard
