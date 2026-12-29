@@ -1,14 +1,48 @@
 <?php
 
-use App\Http\Controllers\AnnouncementController;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\StudentHubController;
+use App\Http\Controllers\EventAttendanceController;
+use App\Models\Announcement;
+use App\Models\Event;
 use Illuminate\Support\Facades\Route;
 
-// BITS homepage (available to signed-in, verified members)
-Route::get('/', HomeController::class)
-    ->middleware(['auth', 'verified'])
-    ->name('home');
+// Main entry point - BITS Homepage
+Route::get('/', function () {
+    $latestAnnouncements = Announcement::query()
+        ->where('status', 'published')
+        ->whereNotNull('published_at')
+        ->where('published_at', '<=', now())
+        ->latest('published_at')
+        ->take(3)
+        ->get();
+
+    $publishedAnnouncementCount = Announcement::query()
+        ->where('status', 'published')
+        ->whereNotNull('published_at')
+        ->where('published_at', '<=', now())
+        ->count();
+
+    $upcomingEvents = Event::query()
+        ->whereIn('status', ['upcoming', 'ongoing'])
+        ->where('starts_at', '>=', now())
+        ->orderBy('starts_at')
+        ->take(3)
+        ->get();
+
+    $upcomingEventCount = Event::query()
+        ->whereIn('status', ['upcoming', 'ongoing'])
+        ->where('starts_at', '>=', now())
+        ->count();
+
+    return view('home', compact(
+        'latestAnnouncements',
+        'publishedAnnouncementCount',
+        'upcomingEvents',
+        'upcomingEventCount'
+    ));
+})->middleware(['auth', 'verified'])->name('home');
 
 // Redirect users according to their role
 Route::get('/dashboard', function () {
@@ -28,6 +62,20 @@ Route::get('/dashboard', function () {
 
     abort(403, 'Unauthorized account role.');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+// Student Hub - students can view their own event attendance
+Route::middleware(['auth', 'verified', 'role:student'])->group(function () {
+    Route::get('/student-hub', [StudentHubController::class, 'index'])->name('student-hub.index');
+});
+
+// Event attendance tools - admin/staff only
+Route::middleware(['auth', 'verified'])->prefix('attendance')->name('attendance.')->group(function () {
+    Route::get('/events', [EventAttendanceController::class, 'events'])->name('events');
+    Route::get('/events/create', [EventAttendanceController::class, 'createEvent'])->name('events.create');
+    Route::post('/events', [EventAttendanceController::class, 'storeEvent'])->name('events.store');
+    Route::get('/events/{event}/scanner', [EventAttendanceController::class, 'scanner'])->name('scanner');
+    Route::post('/events/{event}/scan', [EventAttendanceController::class, 'scan'])->name('scan');
+});
 
 // Admin routes
 Route::middleware(['auth', 'verified', 'role:admin'])

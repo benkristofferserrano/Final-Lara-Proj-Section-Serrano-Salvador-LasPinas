@@ -35,6 +35,7 @@ class RegisteredUserController extends Controller
 
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'student_number' => ['required', 'string', 'max:30', 'regex:/^[0-9]{3}-[0-9]{5}$/', 'unique:users,student_number'],
             'email' => [
                 'required',
                 'string',
@@ -45,12 +46,14 @@ class RegisteredUserController extends Controller
             ],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ], [
+            'student_number.regex' => 'Enter your student number in the format 251-02152.',
             'email.ends_with' => 'Please use your official CSU email address ending in @carsu.edu.ph.',
         ]);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
+            'student_number' => strtoupper(trim($request->student_number)),
             'password' => Hash::make($request->password),
             'role' => 'student',
         ]);
