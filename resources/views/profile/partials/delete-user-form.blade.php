@@ -20,7 +20,7 @@
             @method('delete')
 
             <h2 class="text-lg font-medium text-gray-900">
-                {{ __('Are you sure you want to delete your account?') }}
+                {{ __('Are you sure that you want to delete this account?') }}
             </h2>
 
             <p class="mt-1 text-sm text-gray-600">
@@ -34,8 +34,10 @@
                     id="password"
                     name="password"
                     type="password"
-                    class="mt-1 block w-3/4"
-                    placeholder="{{ __('Password') }}"
+                    class="mt-1 block w-full sm:w-3/4"
+                    placeholder="{{ __('Enter your current password') }}"
+                    autocomplete="current-password"
+                    required
                 />
 
                 <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />

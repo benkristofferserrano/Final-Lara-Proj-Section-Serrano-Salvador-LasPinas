@@ -33,9 +33,7 @@
                             autocomplete="off"
                             maxlength="30"
                             required
-                            aria-describedby="student-id-hint"
                         >
-                        <small id="student-id-hint">Format: 000-00000</small>
                         @error('student_number') <small class="student-hub-field-error">{{ $message }}</small> @enderror
                     </label>
                     <label class="student-hub-field">
@@ -48,17 +46,11 @@
                             maxlength="100"
                             required
                         >
-                        <small>Use the surname as registered in the student account.</small>
                         @error('last_name') <small class="student-hub-field-error">{{ $message }}</small> @enderror
                     </label>
                     <button type="submit" class="student-hub-submit"><span aria-hidden="true">⌕</span> Look Up Student Record</button>
                 </form>
 
-                @if (auth()->user()->role === 'staff' || auth()->user()->role === 'admin')
-                    <p class="student-hub-staff-note"><span aria-hidden="true">✦</span> Staff and administrators can use this form to check any registered student record.</p>
-                @else
-                    <p class="student-hub-staff-note"><span aria-hidden="true">ⓘ</span> For your privacy, student accounts can only view their own record.</p>
-                @endif
             </section>
         </div>
     </main>

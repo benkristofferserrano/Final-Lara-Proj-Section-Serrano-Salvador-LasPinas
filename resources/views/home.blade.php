@@ -1,4 +1,3 @@
-
 @extends('layouts.bits-home')
 
 @section('title', 'Home')
@@ -31,6 +30,7 @@
                             :aria-expanded="aboutOpen">
                         About <span aria-hidden="true">⌄</span>
                     </button>
+
                     <div class="bits-dropdown-panel" x-cloak x-show="aboutOpen" x-transition>
                         <small>About BITS</small>
                         <a href="#about" @click="aboutOpen = false">Organization Overview</a>
@@ -46,6 +46,7 @@
                             :aria-expanded="updatesOpen">
                         Updates &amp; Activities <span aria-hidden="true">⌄</span>
                     </button>
+
                     <div class="bits-dropdown-panel" x-cloak x-show="updatesOpen" x-transition>
                         <small>Stay updated</small>
                         <a href="#announcements" @click="updatesOpen = false">Announcements</a>
@@ -126,7 +127,7 @@
                 </div>
 
                 <div class="bits-stat">
-                   <strong>{{ $upcomingEventCount }}</strong>
+                    <strong>{{ $upcomingEventCount }}</strong>
                     <span>Upcoming Events Listed</span>
                 </div>
 
@@ -280,6 +281,7 @@
                     @endforelse
                 </div>
             </section>
+
         </aside>
     </main>
 

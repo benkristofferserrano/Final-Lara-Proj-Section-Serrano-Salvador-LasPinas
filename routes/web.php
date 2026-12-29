@@ -34,6 +34,8 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 // Student Hub
+// Students can look up their own record; staff and administrators can
+// use the same Student Hub form to look up any registered student.
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/student-hub', [StudentHubController::class, 'index'])
         ->name('student-hub.index');

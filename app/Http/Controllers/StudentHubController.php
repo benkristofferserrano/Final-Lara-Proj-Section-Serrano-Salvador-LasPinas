@@ -42,7 +42,7 @@ class StudentHubController extends Controller
                 'required',
                 'string',
                 'max:30',
-                'regex:/^[0-9]{3}-[0-9]{5}$/'
+                'regex:/^[0-9]{3}-[0-9]{5}$/',
             ],
             'last_name' => ['required', 'string', 'max:100'],
         ], [
@@ -87,7 +87,7 @@ class StudentHubController extends Controller
             return back()
                 ->withInput($request->only('student_number'))
                 ->withErrors([
-                    'student_lookup' => 'No matching student record was found. Check the student ID and last name, then try again.'
+                    'student_lookup' => 'No matching student record was found. Check the student ID and last name, then try again.',
                 ]);
         }
 
@@ -100,7 +100,7 @@ class StudentHubController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route('student-hub.record', [
-            'student' => $student->id
+            'student' => $student->id,
         ]);
     }
 
@@ -128,11 +128,11 @@ class StudentHubController extends Controller
         ) {
             return redirect()->route('student-hub.index')
                 ->withErrors([
-                    'student_lookup' => 'Please enter the student ID and last name to view a student record.'
+                    'student_lookup' => 'Please enter the student ID and last name to view a student record.',
                 ]);
         }
 
-        // Preserve existing attendance history functionality.
+        // Preserve attendance history functionality.
         $attendances = $student->eventAttendances()
             ->with('event')
             ->latest('updated_at')
