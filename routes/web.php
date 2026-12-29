@@ -1,18 +1,14 @@
-
 <?php
 
-use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-// Main entry point
-Route::get('/', function () {
-    if (auth()->check()) {
-        return redirect()->route('dashboard');
-    }
-
-    return redirect()->route('login');
-})->name('home');
+// BITS homepage (available to signed-in, verified members)
+Route::get('/', HomeController::class)
+    ->middleware(['auth', 'verified'])
+    ->name('home');
 
 // Redirect users according to their role
 Route::get('/dashboard', function () {
