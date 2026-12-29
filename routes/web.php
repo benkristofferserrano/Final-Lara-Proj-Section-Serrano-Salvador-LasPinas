@@ -63,7 +63,8 @@ Route::get('/dashboard', function () {
     abort(403, 'Unauthorized account role.');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// Student Hub - students can view their own record; staff/admin can look up students.
+// Students can look up their own record; staff and administrators can
+// use the same Student Hub form to look up any registered student.
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/student-hub', [StudentHubController::class, 'index'])->name('student-hub.index');
     Route::post('/student-hub/lookup', [StudentHubController::class, 'lookup'])

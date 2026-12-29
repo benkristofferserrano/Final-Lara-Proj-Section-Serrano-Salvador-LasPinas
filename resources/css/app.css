@@ -492,87 +492,375 @@ html[data-theme="dark"] .portal-app main .text-green-700 { color: #9de0b7 !impor
 html[data-theme="dark"] .portal-app main .bg-blue-100 { background-color: #1c2b3b !important; }
 html[data-theme="dark"] .portal-app main .text-blue-700, html[data-theme="dark"] .portal-app main .text-blue-600 { color: #a9d3ff !important; }
 
+/* Requested portal readability and unified navigation refinements. */
+html { font-size: 106.25%; }
+.bits-nav-inner { width: min(1200px, calc(100% - 44px)); min-height: 80px; }
+.bits-nav-links > a,
+.bits-nav-dropdown > button { font-size: 13px; }
+.bits-nav-links { gap: 30px; }
+.bits-nav-actions { gap: 12px; }
+.bits-student-hub-button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; white-space: nowrap; }
+.bits-top-nav .portal-theme-toggle { min-height: 42px; padding-inline: 14px; white-space: nowrap; }
+.bits-top-nav .portal-theme-label { display: inline; font-size: 12px; }
+.bits-mobile-nav { gap: 12px; }
+.bits-mobile-nav a,
+.bits-mobile-nav button:not(.portal-theme-toggle) { color: var(--portal-text); font: inherit; font-size: 13px; font-weight: 700; text-align: left; text-decoration: none; }
+.bits-mobile-nav form { margin: 0; }
+.bits-mobile-nav form button { border: 0; background: transparent; color: var(--portal-text); font: inherit; font-size: 13px; font-weight: 700; padding: 0; }
+.bits-mobile-submenu { display: grid; gap: 10px; padding-left: 15px; }
+.bits-mobile-submenu-toggle { border: 0; background: transparent; padding: 0; cursor: pointer; }
+html[data-theme="dark"] .bits-top-nav { background: var(--portal-surface) !important; border-color: var(--portal-line) !important; }
+html[data-theme="dark"] .bits-top-nav .bits-nav-brand small { color: var(--portal-text) !important; }
+html[data-theme="dark"] .bits-top-nav .bits-nav-links > a,
+html[data-theme="dark"] .bits-top-nav .bits-nav-dropdown > button { color: var(--portal-text) !important; }
+html[data-theme="dark"] .bits-top-nav .bits-nav-dropdown-menu,
+html[data-theme="dark"] .bits-top-nav .bits-account-menu,
+html[data-theme="dark"] .bits-top-nav .bits-mobile-nav { background: var(--portal-surface) !important; border-color: var(--portal-line) !important; }
+html[data-theme="dark"] .bits-top-nav .bits-nav-dropdown-menu a,
+html[data-theme="dark"] .bits-top-nav .bits-account-menu a,
+html[data-theme="dark"] .bits-top-nav .bits-account-menu button,
+html[data-theme="dark"] .bits-top-nav .bits-mobile-nav a,
+html[data-theme="dark"] .bits-top-nav .bits-mobile-nav form button { color: var(--portal-text) !important; }
+@media (max-width: 900px) {
+    .bits-nav-inner { width: calc(100% - 34px); }
+    .bits-nav-links { gap: 12px; }
+    .bits-nav-links > a, .bits-nav-dropdown > button { font-size: 11px; }
+    .bits-nav-actions { gap: 8px; }
+    .bits-account-button { padding-inline: 12px; }
+    .bits-top-nav .portal-theme-toggle { padding-inline: 9px; }
+}
+@media (max-width: 650px) {
+    .bits-nav-inner { min-height: 68px; width: calc(100% - 30px); }
+    .bits-nav-links, .bits-nav-actions { display: none; }
+    .bits-mobile-toggle { display: block; }
+    .bits-mobile-nav { display: flex; flex-direction: column; padding: 16px 20px; border-top: 1px solid var(--portal-line); background: var(--portal-surface); }
+    .bits-mobile-nav .portal-theme-toggle { display: inline-flex; width: fit-content; margin-top: 4px; }
+}
 
-/* Unified theme coverage for the BITS homepage, shared navigation and all portal layouts */
-html[data-theme="dark"] body.portal-home .bits-top-nav,
-html[data-theme="dark"] body.portal-app .bits-top-nav {
-    background: var(--portal-surface) !important;
-    border-top-color: var(--portal-line) !important;
-    border-bottom-color: var(--portal-line) !important;
-    color: var(--portal-text) !important;
-}
-html[data-theme="dark"] body.portal-home .bits-nav-brand small,
-html[data-theme="dark"] body.portal-home .bits-nav-links > a,
-html[data-theme="dark"] body.portal-home .bits-nav-dropdown > button,
-html[data-theme="dark"] body.portal-home .bits-mobile-toggle {
-    color: var(--portal-text) !important;
-}
-html[data-theme="dark"] body.portal-home .bits-nav-dropdown-menu,
-html[data-theme="dark"] body.portal-home .bits-account-menu {
-    background: var(--portal-surface) !important;
-    border-color: var(--portal-line) !important;
-}
-html[data-theme="dark"] body.portal-home .bits-nav-dropdown-menu a,
-html[data-theme="dark"] body.portal-home .bits-account-menu a,
-html[data-theme="dark"] body.portal-home .bits-account-menu button {
-    color: var(--portal-text) !important;
-}
-html[data-theme="dark"] body.portal-home .bits-mobile-nav {
-    background: var(--portal-surface) !important;
-    border-color: var(--portal-line) !important;
-}
-html[data-theme="dark"] body.portal-home .bits-mobile-nav a { color: var(--portal-text) !important; }
+html[data-theme="dark"] .bits-mobile-toggle { background: var(--portal-accent-soft); color: var(--portal-accent-strong); }
 
-/* Homepage empty states and bulletin cards were retaining their light-only surfaces. */
-.bits-dark .bits-empty-small,
-.bits-dark .bits-bulletin-note {
-    background: #302b26 !important;
-    border-color: #484038 !important;
+/* Final BITS portal visual refinements: shared centered navigation and theme states. */
+.bits-nav-inner {
+    display: grid !important;
+    grid-template-columns: minmax(155px, 1fr) auto minmax(250px, 1fr);
+    align-items: center;
+    gap: 18px;
 }
-.bits-dark .bits-empty-small b,
-.bits-dark .bits-bulletin-note p { color: #e8dfd5 !important; }
-.bits-dark .bits-empty-small p { color: #b7ada2 !important; }
-.bits-dark .bits-bulletin-note small { color: #ffad69 !important; }
-.bits-dark .bits-upcoming-event { border-color: #484038 !important; }
-.bits-dark .bits-upcoming-event p { color: #b7ada2 !important; }
-.bits-dark .bits-side-heading > a,
-.bits-dark .bits-heading-row > a { color: #ffad69 !important; }
-.bits-dark .bits-empty-announcements h3 { color: #f5f0e9 !important; }
-.bits-dark .bits-announcement-entry { border-color: #484038 !important; }
-.bits-dark .bits-announcement-text p,
-.bits-dark .bits-announcement-entry time { color: #b7ada2 !important; }
-
-/* Theme controls always show both the icon and the explicit mode label. */
-body.portal-app .portal-theme-toggle,
-body.portal-home .portal-theme-toggle,
-body.portal-guest .portal-theme-toggle,
-body.portal-public .portal-theme-toggle {
+.bits-nav-brand { justify-self: start; }
+.bits-nav-links {
+    justify-self: center;
+    justify-content: center;
+    gap: 8px !important;
+    white-space: nowrap;
+}
+.bits-nav-links > a,
+.bits-nav-dropdown > button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 9px 12px !important;
+    border-radius: 9px !important;
+    transition: color .2s ease, background-color .2s ease, transform .2s ease, box-shadow .2s ease !important;
+}
+.bits-nav-links > a:hover,
+.bits-nav-dropdown > button:hover {
+    color: #df7418 !important;
+    background: #fff2e7 !important;
+    box-shadow: 0 5px 14px rgba(223,116,24,.12);
+    transform: translateY(-2px);
+}
+.bits-nav-links > a::after,
+.bits-nav-dropdown > button::after {
+    position: absolute;
+    right: 12px;
+    bottom: 5px;
+    left: 12px;
+    height: 2px;
+    border-radius: 2px;
+    background: #ed7919;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .2s ease;
+}
+.bits-nav-links > a:hover::after,
+.bits-nav-dropdown > button:hover::after,
+.bits-nav-links > a.is-active::after { transform: scaleX(1); }
+.bits-nav-links > a.is-active { color: #df7418 !important; }
+.bits-nav-actions { justify-self: end; gap: 11px; }
+.bits-account-button { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.bits-account-button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(237,121,25,.28); }
+.bits-top-nav .portal-theme-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 38px;
-    padding: 0 12px;
-    border: 1px solid var(--portal-line);
+    gap: 10px;
+    min-width: 116px;
+    min-height: 42px;
+    padding: 0 15px;
     border-radius: 10px;
-    background: var(--portal-surface);
-    color: var(--portal-text);
-    font: inherit;
-    font-size: 12px;
-    font-weight: 750;
     white-space: nowrap;
-    cursor: pointer;
+    transition: background-color .25s ease, border-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
 }
-body.portal-app .portal-theme-toggle [data-theme-icon],
-body.portal-home .portal-theme-toggle [data-theme-icon],
-body.portal-guest .portal-theme-toggle [data-theme-icon],
-body.portal-public .portal-theme-toggle [data-theme-icon] {
-    color: var(--portal-accent-strong);
-    font-size: 18px;
+.bits-top-nav .portal-theme-toggle [data-theme-icon] {
+    display: inline-block;
+    width: 19px;
+    flex: 0 0 19px;
+    text-align: center;
     line-height: 1;
+    transform-origin: center;
+    transition: transform .38s cubic-bezier(.2,.8,.2,1), color .25s ease;
+}
+html[data-theme="dark"] .bits-top-nav .portal-theme-toggle [data-theme-icon] { transform: rotate(180deg); }
+.bits-top-nav .portal-theme-toggle:hover { background: var(--portal-accent-soft); box-shadow: 0 6px 16px rgba(232,117,24,.13); }
+.bits-mobile-nav a:hover,
+.bits-mobile-nav button:hover { color: #df7418 !important; background: var(--portal-accent-soft); border-radius: 8px; }
+
+/* Guest pages now share the same BITS navigation and branded logo. */
+body.portal-guest .bits-top-nav,
+body.portal-public .bits-top-nav,
+body.portal-app .bits-top-nav { background: var(--portal-surface); border-color: var(--portal-line); }
+body.portal-guest .bits-nav-brand small,
+body.portal-public .bits-nav-brand small { color: var(--portal-text); }
+body.portal-guest .bits-nav-links > a,
+body.portal-public .bits-nav-links > a { color: var(--portal-text); }
+.portal-guest-logo-wrap { display: flex; justify-content: center; align-items: center; margin-top: 20px; }
+.portal-guest-logo { display: block; width: 88px; height: 88px; object-fit: contain; filter: drop-shadow(0 7px 12px rgba(25,25,25,.12)); }
+.portal-guest-shell { padding-top: 12px !important; padding-bottom: 44px; }
+.portal-guest-card { width: min(100% - 32px, 480px); padding: 28px 30px !important; }
+
+/* The official BITS banner adds branded visual weight to the homepage. */
+.bits-banner-visual {
+    position: relative;
+    width: 100%;
+    height: clamp(150px, 23vw, 290px);
+    overflow: hidden;
+    background: #24170f;
+}
+.bits-banner-visual::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(20,10,4,.08), transparent 55%, rgba(20,10,4,.08));
+}
+.bits-banner-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+.bits-heading-bullet { display: inline-block; margin-right: 5px; color: #ed7919; font-size: 1.25em; line-height: 0; vertical-align: middle; }
+
+/* Home page dark mode also covers the inner event and bulletin cards. */
+.bits-page,
+.bits-page .bits-hero,
+.bits-page .bits-stat,
+.bits-page .bits-announcement-box,
+.bits-page .bits-side-card,
+.bits-page .bits-empty-small,
+.bits-page .bits-bulletin-note,
+.bits-page .bits-info-card,
+.bits-page .bits-footer,
+.bits-top-nav,
+.portal-guest-shell,
+.portal-guest-card,
+.portal-public main,
+.portal-public footer {
+    transition: background-color .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.bits-dark .bits-empty-small,
+.bits-dark .bits-bulletin-note { background: #1c1a18; border-color: #403a34; }
+.bits-dark .bits-empty-small b,
+.bits-dark .bits-bulletin-note p { color: #d1c8be; }
+.bits-dark .bits-bulletin-note small { color: #ffad69; }
+.bits-dark .bits-side-heading h3,
+.bits-dark .bits-upcoming-event h4 { color: #f5f0e9; }
+.bits-dark .bits-side-heading>a,
+.bits-dark .bits-heading-row>a { color: #ffad69; }
+.bits-dark .bits-banner-visual { box-shadow: 0 12px 35px rgba(0,0,0,.25); }
+
+/* Improve small homepage labels and body copy for comfortable reading. */
+html { font-size: 110%; }
+.bits-heading-row h2 { font-size: 18px; }
+.bits-heading-row p { font-size: 11px; }
+.bits-heading-row>a { font-size: 10px; }
+.bits-side-heading h3 { font-size: 12px; }
+.bits-side-heading>a { font-size: 9px; }
+.bits-empty-small { min-height: 72px; }
+.bits-empty-small b { font-size: 10px; }
+.bits-empty-small p { font-size: 9px; }
+.bits-upcoming-event h4 { font-size: 10px; }
+.bits-upcoming-event p { font-size: 9px; }
+.bits-bulletin-note { padding: 14px; }
+.bits-bulletin-note small { font-size: 8px; }
+.bits-bulletin-note p { font-size: 9px; }
+.bits-info-card h2 { font-size: 14px; }
+.bits-info-card p { font-size: 10px; }
+
+html[data-theme="dark"] .bits-top-nav .bits-nav-links > a:hover,
+html[data-theme="dark"] .bits-top-nav .bits-nav-dropdown > button:hover,
+html[data-theme="dark"] .bits-top-nav .bits-nav-links > a.is-active {
+    color: #ffad69 !important;
+    background: #33251c !important;
+}
+html[data-theme="dark"] .bits-top-nav .portal-theme-toggle:hover { background: #33251c; }
+html[data-theme="dark"] body.portal-guest .bits-top-nav,
+html[data-theme="dark"] body.portal-public .bits-top-nav,
+html[data-theme="dark"] body.portal-app .bits-top-nav { background: var(--portal-surface) !important; }
+
+@media (max-width: 1050px) {
+    .bits-nav-inner { grid-template-columns: minmax(120px, .8fr) auto minmax(205px, .9fr); gap: 9px; }
+    .bits-nav-links { gap: 2px !important; }
+    .bits-nav-links > a, .bits-nav-dropdown > button { padding-inline: 8px !important; font-size: 12px !important; }
+    .bits-nav-actions { gap: 7px; }
 }
 @media (max-width: 760px) {
-    .portal-theme-label { display: inline !important; }
-    body.portal-app .bits-nav-actions .portal-theme-toggle,
-    body.portal-home .bits-nav-actions .portal-theme-toggle { padding-inline: 9px; font-size: 11px; }
+    .bits-nav-inner { display: flex !important; justify-content: space-between; }
+    .bits-nav-links, .bits-nav-actions { display: none; }
+    .bits-mobile-toggle { display: block; }
+    .bits-banner-visual { height: 150px; }
+    .portal-guest-logo { width: 76px; height: 76px; }
+    .portal-guest-card { padding: 22px 20px !important; }
+}
+@media (max-width: 460px) {
+    .bits-banner-visual { height: 118px; }
+    .bits-hero h1 { font-size: 30px; }
+}
+
+/* Match the theme switch control styling on every layout, including homepage. */
+.bits-top-nav .portal-theme-toggle {
+    border: 1px solid var(--portal-line);
+    background: var(--portal-surface);
+    color: var(--portal-text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+}
+.bits-top-nav .portal-theme-toggle [data-theme-icon] { color: var(--portal-accent-strong); font-size: 17px; }
+.bits-top-nav .portal-theme-toggle:hover { border-color: var(--portal-accent); }
+
+/* Branded, subtle background treatment for login, registration and guest forms. */
+.portal-guest-shell {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--portal-bg) !important;
+    background-image:
+        radial-gradient(ellipse at 15% 25%, rgba(237,121,25,.12), transparent 34%),
+        radial-gradient(ellipse at 85% 72%, rgba(237,121,25,.09), transparent 32%),
+        linear-gradient(135deg, transparent 0 48%, rgba(237,121,25,.025) 48% 49%, transparent 49% 100%);
+}
+.portal-guest-shell::before,
+.portal-guest-shell::after {
+    position: absolute;
+    z-index: -1;
+    width: 250px;
+    height: 250px;
+    border: 1px solid rgba(237,121,25,.12);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+.portal-guest-shell::before { top: 12%; left: -120px; box-shadow: 0 0 0 24px rgba(237,121,25,.025), 0 0 0 48px rgba(237,121,25,.018); }
+.portal-guest-shell::after { right: -125px; bottom: 7%; box-shadow: 0 0 0 24px rgba(237,121,25,.025), 0 0 0 48px rgba(237,121,25,.018); }
+html[data-theme="dark"] .portal-guest-shell {
+    background-image:
+        radial-gradient(ellipse at 15% 25%, rgba(237,121,25,.15), transparent 34%),
+        radial-gradient(ellipse at 85% 72%, rgba(237,121,25,.11), transparent 32%),
+        linear-gradient(135deg, transparent 0 48%, rgba(255,255,255,.018) 48% 49%, transparent 49% 100%);
+}
+
+
+/* --------------------------------------------------------------------------
+   Final homepage and authentication refinements requested on 2026-12-29.
+   -------------------------------------------------------------------------- */
+/* Keep the complete official banner visible instead of cropping its artwork. */
+.bits-banner-visual {
+    height: clamp(250px, 37.5vw, 480px);
+    max-height: 480px;
+    background: #1b0d06;
+    box-shadow: 0 15px 38px rgba(48, 25, 10, .16);
+}
+.bits-banner-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+.bits-banner-visual::after {
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(15, 7, 3, .68) 0%, rgba(15, 7, 3, .20) 9%, transparent 19%, transparent 81%, rgba(15, 7, 3, .20) 91%, rgba(15, 7, 3, .68) 100%),
+        linear-gradient(0deg, rgba(15, 7, 3, .22), transparent 22%, transparent 78%, rgba(15, 7, 3, .14));
+}
+
+/* Larger identity marks at the top navigation and footer. */
+.bits-nav-brand { gap: 12px; min-width: 205px; }
+.bits-nav-brand img { width: 52px; height: 52px; }
+.bits-nav-brand b { font-size: 14px; }
+.bits-nav-brand small { font-size: 11px; }
+.bits-footer-brand { grid-template-columns: 68px 1fr; column-gap: 13px; }
+.bits-footer-brand img { width: 64px; height: 64px; }
+.bits-footer-brand strong { font-size: 12px; }
+.bits-footer-brand>div span { font-size: 10px; }
+.bits-footer-brand p { max-width: 390px; font-size: 12px; line-height: 1.7; }
+.bits-footer-brand>small { font-size: 10px; }
+.bits-footer-column h3 { font-size: 11px; }
+.bits-footer-column>a, .bits-footer-column button { font-size: 12px; }
+.bits-footer-bottom { font-size: 10px; padding-top: 14px; }
+
+/* Improve legibility across the homepage, including its lower sections. */
+.bits-hero-copy { font-size: 16px; }
+.bits-heading-row h2 { font-size: 21px; }
+.bits-heading-row p { font-size: 13px; }
+.bits-heading-row>a { font-size: 12px; }
+.bits-side-heading h3 { font-size: 14px; }
+.bits-side-heading>a { font-size: 11px; }
+.bits-empty-small { min-height: 86px; }
+.bits-empty-small b { font-size: 13px; }
+.bits-empty-small p { font-size: 12px; }
+.bits-upcoming-event h4 { font-size: 13px; }
+.bits-upcoming-event p { font-size: 11px; }
+.bits-bulletin-note { padding: 17px; }
+.bits-bulletin-note small { font-size: 10px; }
+.bits-bulletin-note p { font-size: 12px; line-height: 1.65; }
+.bits-announcement-text small { font-size: 10px; }
+.bits-announcement-text h3 { font-size: 14px; }
+.bits-announcement-text p { font-size: 12px; }
+.bits-announcement-text a { font-size: 11px; }
+.bits-announcement-entry time { font-size: 10px; }
+.bits-empty-announcements h3 { font-size: 14px; }
+.bits-empty-announcements p { font-size: 12px; }
+.bits-stat span { font-size: 11px; }
+.bits-footer { padding-top: 32px; }
+
+/* The auth layout intentionally has no global navigation bar. */
+.portal-guest-shell { padding-top: 26px !important; }
+.portal-guest-logo-wrap { margin-top: 8px; margin-bottom: 6px; }
+.portal-guest-logo { width: 122px; height: 122px; }
+.portal-guest-card { width: min(100% - 32px, 520px); padding: 32px 34px !important; }
+.auth-login-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.auth-forgot-link { color: var(--portal-muted); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.auth-forgot-link:hover { color: var(--portal-accent); }
+.auth-submit-group { display: flex; align-items: center; gap: 10px; }
+.auth-register-link { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 0 17px; border: 1px solid var(--portal-accent); border-radius: 8px; color: var(--portal-accent-strong); font-size: 13px; font-weight: 800; text-decoration: none; transition: background .2s, color .2s, transform .2s; }
+.auth-register-link:hover { background: var(--portal-accent); color: #fff; transform: translateY(-1px); }
+
+@media (max-width: 760px) {
+    .bits-nav-brand { min-width: 0; }
+    .bits-nav-brand img { width: 46px; height: 46px; }
+    .bits-banner-visual { height: clamp(145px, 37.5vw, 250px); }
+    .bits-footer-brand { grid-template-columns: 56px 1fr; }
+    .bits-footer-brand img { width: 54px; height: 54px; }
+    .bits-footer-brand p { font-size: 11px; }
+    .bits-footer-column h3 { font-size: 10px; }
+    .bits-footer-column>a, .bits-footer-column button { font-size: 11px; }
+    .bits-footer-bottom { font-size: 9px; }
+    .portal-guest-logo { width: 106px; height: 106px; }
+}
+@media (max-width: 460px) {
+    .bits-banner-visual { height: 145px; }
+    .bits-hero-copy { font-size: 13px; }
+    .bits-footer-brand { grid-template-columns: 48px 1fr; }
+    .bits-footer-brand img { width: 46px; height: 46px; }
+    .auth-login-actions { align-items: stretch; }
+    .auth-submit-group { width: 100%; justify-content: flex-end; }
+    .portal-guest-logo { width: 96px; height: 96px; }
+    .portal-guest-card { padding: 24px 20px !important; }
 }

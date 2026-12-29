@@ -16,11 +16,10 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans text-gray-900 antialiased portal-guest">
-        <div class="portal-guest-toolbar"><a href="{{ url('/') }}" class="portal-guest-brand">BITS <span>OFFICIAL PORTAL</span></a><button type="button" class="portal-theme-toggle" data-theme-toggle><span data-theme-icon>☾</span><span class="portal-theme-label">Dark Mode</span></button></div>
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 portal-guest-shell">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
+            <div class="portal-guest-logo-wrap">
+                <a href="{{ route('login') }}" aria-label="BITS Official Portal">
+                    <img class="portal-guest-logo" src="{{ asset('images/bits-logo.png') }}" alt="BITS official logo">
                 </a>
             </div>
 

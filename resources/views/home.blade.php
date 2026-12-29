@@ -1,5 +1,9 @@
 <x-app-layout>
     <main class="bits-page">
+        <section class="bits-banner-visual" aria-label="BITS 2026 to 2027 organization banner">
+            <img src="{{ asset('images/bits-banner.png') }}" alt="Builders in Information Technology Society, Caraga State University, College of Computing and Information Sciences, academic year 2026 to 2027">
+        </section>
+
         <section class="bits-hero">
             <div class="bits-hero-inner">
                 <div class="bits-eyebrow"><span>✧</span> Official BITS Organization Portal</div>
@@ -52,7 +56,7 @@
 
                 <aside class="bits-sidebar" id="events">
                     <section class="bits-side-card">
-                        <div class="bits-side-heading"><h3>▣ &nbsp; Upcoming Events</h3><a href="#events">View All ⟶</a></div>
+                        <div class="bits-side-heading"><h3><span class="bits-heading-bullet">•</span> Upcoming Events</h3><a href="#events">View All ⟶</a></div>
                         <div class="bits-upcoming-list">
                             @forelse($upcomingEvents as $event)
                                 <article class="bits-upcoming-event">
@@ -66,7 +70,7 @@
                     </section>
 
                     <section class="bits-side-card bits-bulletin">
-                        <div class="bits-side-heading"><h3>▥ &nbsp; BITS Bulletin Board</h3></div>
+                        <div class="bits-side-heading"><h3><span class="bits-heading-bullet">•</span> BITS Bulletin Board</h3></div>
                         <div class="bits-bulletin-note">
                             <small>ORGANIZATION NOTICE</small>
                             <p>New BITS notices and reminders will appear here when published.</p>
@@ -75,24 +79,6 @@
                 </aside>
             </div>
 
-            <div class="bits-info-grid">
-                <section class="bits-info-card" id="about">
-                    <h2>About Builders in Information Technology Society</h2>
-                    <p>
-                        The Builders in Information Technology Society (BITS) is the organization representing Information Technology
-                        students of the College of Computing and Information Sciences at Caraga State University. This portal brings
-                        organization information, announcements, events, and member updates together in one place.
-                    </p>
-                    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to Home ↑</a>
-                </section>
-                <section class="bits-info-card" id="feedback">
-                    <h2>Feedback &amp; Suggestions</h2>
-                    <p>
-                        BITS members can use the organization’s private feedback channel to share suggestions.
-                        The feedback submission feature will be connected here when its module is implemented.
-                    </p>
-                </section>
-            </div>
         </section>
 
         <footer class="bits-footer">
