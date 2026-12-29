@@ -10,8 +10,8 @@ class RoleUserSeeder extends Seeder
 {
     public function run(): void
     {
-        // Create Admin Account
-        User::updateOrCreate(
+        // Create or update Admin Account
+        $admin = User::updateOrCreate(
             ['email' => 'admin@schoolorg.com'],
             [
                 'name' => 'System Administrator',
@@ -20,8 +20,13 @@ class RoleUserSeeder extends Seeder
             ]
         );
 
-        // Create Staff Account
-        User::updateOrCreate(
+        // Mark Admin as verified
+        $admin->forceFill([
+            'email_verified_at' => now(),
+        ])->save();
+
+        // Create or update Staff Account
+        $staff = User::updateOrCreate(
             ['email' => 'staff@schoolorg.com'],
             [
                 'name' => 'Organization Staff',
@@ -29,5 +34,10 @@ class RoleUserSeeder extends Seeder
                 'role' => 'staff',
             ]
         );
+
+        // Mark Staff as verified
+        $staff->forceFill([
+            'email_verified_at' => now(),
+        ])->save();
     }
 }
