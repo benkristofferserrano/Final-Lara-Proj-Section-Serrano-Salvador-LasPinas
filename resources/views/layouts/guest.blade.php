@@ -6,7 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ config('app.name', 'BITS Official Portal') }}</title>
-        <script>(() => { try { const saved = localStorage.getItem('bits-theme'); document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) { document.documentElement.dataset.theme = 'light'; } })();</script>
+        <script>(() => { document.documentElement.dataset.theme = 'dark'; })();</script>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
