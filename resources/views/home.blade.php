@@ -1,3 +1,4 @@
+
 @extends('layouts.bits-home')
 
 @section('title', 'Home')
@@ -63,7 +64,9 @@
                     <span x-show="!dark" aria-hidden="true">☼</span>
                     <span x-cloak x-show="dark" aria-hidden="true">☾</span>
                 </button>
+
                 <a href="{{ route('dashboard') }}" class="bits-account">My Account</a>
+
                 <button type="button" class="bits-menu-toggle"
                         @click="mobileOpen = !mobileOpen"
                         :aria-expanded="mobileOpen"
@@ -109,6 +112,7 @@
                     Latest Announcements
                     <span aria-hidden="true">↓</span>
                 </a>
+
                 <a href="#about" class="bits-button-secondary">
                     <span aria-hidden="true">◎</span>
                     About BITS
@@ -120,10 +124,12 @@
                     <strong>{{ $announcementCount }}</strong>
                     <span>Published Announcements</span>
                 </div>
+
                 <div class="bits-stat">
-                    <strong>0</strong>
+                   <strong>{{ $upcomingEventCount }}</strong>
                     <span>Upcoming Events Listed</span>
                 </div>
+
                 <div class="bits-stat">
                     <strong>5</strong>
                     <span>Portal Sections</span>
@@ -132,14 +138,17 @@
         </div>
     </section>
 
-    <!-- Main content: announcement feed and sidebar -->
+    <!-- Main content -->
     <main class="bits-container bits-content">
+
+        <!-- Announcements -->
         <section id="announcements" aria-labelledby="announcements-heading">
             <div class="bits-section-heading">
                 <div>
                     <h2 id="announcements-heading">Announcements</h2>
                     <p>Official news, notices, and updates from BITS.</p>
                 </div>
+
                 <a href="{{ route('public.announcements.index') }}" class="bits-text-link">
                     View All Announcements →
                 </a>
@@ -162,6 +171,7 @@
                                 <span class="bits-category">
                                     {{ $announcement->category ?: 'Announcement' }}
                                 </span>
+
                                 @if ($announcement->published_at)
                                     <time datetime="{{ $announcement->published_at->toIso8601String() }}">
                                         {{ $announcement->published_at->format('M d, Y · g:i A') }}
@@ -194,20 +204,56 @@
             </div>
         </section>
 
+        <!-- Sidebar -->
         <aside class="bits-sidebar" aria-label="BITS updates">
-            <!-- Upcoming events -->
+
+            <!-- Upcoming Events -->
             <section id="events" class="bits-side-card">
                 <div class="bits-side-title">
                     <h3><span aria-hidden="true">▣</span> Upcoming Events</h3>
-                    <a href="#events" class="bits-text-link">View All →</a>
+
+                    @if (auth()->user()->role === 'student')
+                        <a href="{{ route('student.events.index') }}" class="bits-text-link">
+                            View All →
+                        </a>
+                    @elseif (auth()->user()->role === 'admin')
+                        <a href="{{ route('admin.events.index') }}" class="bits-text-link">
+                            Manage Events →
+                        </a>
+                    @elseif (auth()->user()->role === 'staff')
+                        <a href="{{ route('staff.events.index') }}" class="bits-text-link">
+                            Manage Events →
+                        </a>
+                    @endif
                 </div>
-                <div class="bits-event-empty">
-                    <strong>No upcoming events listed</strong>
-                    <p>Check back later for new BITS activities and schedules.</p>
-                </div>
+
+                @forelse ($upcomingEvents as $event)
+                    <article class="bits-bulletin-item">
+                        <small>
+                            {{ $event->start_date->format('M d, Y · g:i A') }}
+                        </small>
+
+                        @if (auth()->user()->role === 'student')
+                            <a href="{{ route('student.events.show', $event) }}">
+                                {{ $event->title }}
+                            </a>
+                        @else
+                            <a href="{{ route(auth()->user()->role . '.events.show', $event) }}">
+                                {{ $event->title }}
+                            </a>
+                        @endif
+
+                        <p>{{ $event->venue }}</p>
+                    </article>
+                @empty
+                    <div class="bits-event-empty">
+                        <strong>No upcoming events listed</strong>
+                        <p>Check back later for new BITS activities and schedules.</p>
+                    </div>
+                @endforelse
             </section>
 
-            <!-- Bulletin board -->
+            <!-- Bulletin Board -->
             <section class="bits-side-card">
                 <div class="bits-side-title">
                     <h3><span aria-hidden="true">▤</span> BITS Bulletin Board</h3>
@@ -217,10 +263,14 @@
                     @forelse ($announcements->take(2) as $notice)
                         <article class="bits-bulletin-item">
                             <small>{{ $notice->category ?: 'BITS Update' }}</small>
+
                             <a href="{{ route('public.announcements.show', $notice) }}">
                                 {{ \Illuminate\Support\Str::limit($notice->title, 62) }}
                             </a>
-                            <p>{{ \Illuminate\Support\Str::limit(strip_tags($notice->content), 95) }}</p>
+
+                            <p>
+                                {{ \Illuminate\Support\Str::limit(strip_tags($notice->content), 95) }}
+                            </p>
                         </article>
                     @empty
                         <div class="bits-bulletin-item">
@@ -233,10 +283,12 @@
         </aside>
     </main>
 
-    <!-- About and feedback panels -->
+    <!-- About and Feedback Panels -->
     <section class="bits-container bits-about-feedback">
+
         <article id="about" class="bits-info-panel">
             <h2>About Builders in Information Technology Society</h2>
+
             <p>
                 The Builders in Information Technology Society (BITS) is the
                 organization representing Information Technology students of the
@@ -244,39 +296,63 @@
                 University. This portal brings organization information,
                 announcements, events, and member updates together in one place.
             </p>
+
             <a href="#top" class="bits-text-link">Back to Home ↑</a>
         </article>
 
+        <!-- Functional Feedback Panel -->
         <article id="feedback" class="bits-info-panel">
             <h2>Feedback &amp; Suggestions</h2>
+
             <p>
-                BITS members can use the organization’s private feedback channel
-                to share suggestions. The feedback submission feature will be
-                connected here when its module is implemented.
+                BITS members can use the organization's private feedback
+                channel to share suggestions and help improve the organization.
             </p>
+
+            @if (auth()->user()->role === 'student')
+                <a href="{{ route('student.feedback.create') }}" class="bits-text-link">
+                    Submit Feedback →
+                </a>
+            @elseif (auth()->user()->role === 'admin')
+                <a href="{{ route('admin.feedback.index') }}" class="bits-text-link">
+                    Review Student Feedback →
+                </a>
+            @elseif (auth()->user()->role === 'staff')
+                <a href="{{ route('staff.feedback.index') }}" class="bits-text-link">
+                    Review Student Feedback →
+                </a>
+            @endif
         </article>
+
     </section>
 
     <!-- Footer -->
     <footer class="bits-footer">
         <div class="bits-container bits-footer-grid">
+
             <div>
                 <div class="bits-footer-brand">
                     <img src="{{ asset('images/bits-logo.png') }}" alt="">
+
                     <div>
                         <strong>BITS OFFICIAL PORTAL</strong>
                         <span>Builders in Information Technology Society</span>
                     </div>
                 </div>
+
                 <p class="bits-footer-description">
                     The official organization portal for BITS members of the
                     College of Computing and Information Sciences, Caraga State University.
                 </p>
-                <p class="bits-footer-description">Connecting IT Minds, Building Digital Futures.</p>
+
+                <p class="bits-footer-description">
+                    Connecting IT Minds, Building Digital Futures.
+                </p>
             </div>
 
             <div>
                 <h4>Discover</h4>
+
                 <div class="bits-footer-links">
                     <a href="#top">Home</a>
                     <a href="#about">About BITS</a>
@@ -288,23 +364,33 @@
 
             <div>
                 <h4>Member Access</h4>
+
                 <div class="bits-footer-links">
                     <a href="{{ route('dashboard') }}">My Account</a>
                     <a href="{{ route('profile.edit') }}">Profile Settings</a>
+
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
+
                         <button type="submit" style="padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer">
                             Log Out
                         </button>
                     </form>
                 </div>
             </div>
+
         </div>
 
         <div class="bits-container bits-footer-bottom">
-            <span>© {{ date('Y') }} Builders in Information Technology Society (BITS). All rights reserved.</span>
-            <span>Caraga State University · CCIS · A.Y. 2026–2027</span>
+            <span>
+                © {{ date('Y') }} Builders in Information Technology Society (BITS). All rights reserved.
+            </span>
+
+            <span>
+                Caraga State University · CCIS · A.Y. 2026–2027
+            </span>
         </div>
     </footer>
+
 </div>
 @endsection

@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-// BITS homepage (available to signed-in, verified members)
+// BITS homepage
 Route::get('/', HomeController::class)
     ->middleware(['auth', 'verified'])
     ->name('home');
@@ -39,6 +41,17 @@ Route::middleware(['auth', 'verified', 'role:admin'])
         })->name('dashboard');
 
         Route::resource('announcements', AnnouncementController::class);
+        Route::resource('events', EventController::class);
+
+        // Feedback management
+        Route::get('/feedback', [FeedbackController::class, 'index'])
+            ->name('feedback.index');
+
+        Route::get('/feedback/{feedback}', [FeedbackController::class, 'show'])
+            ->name('feedback.show');
+
+        Route::patch('/feedback/{feedback}/review', [FeedbackController::class, 'markReviewed'])
+            ->name('feedback.review');
     });
 
 // Staff routes
@@ -49,6 +62,18 @@ Route::middleware(['auth', 'verified', 'role:staff'])
         Route::get('/dashboard', function () {
             return view('dashboard');
         })->name('dashboard');
+
+        Route::resource('events', EventController::class);
+
+        // Feedback management
+        Route::get('/feedback', [FeedbackController::class, 'index'])
+            ->name('feedback.index');
+
+        Route::get('/feedback/{feedback}', [FeedbackController::class, 'show'])
+            ->name('feedback.show');
+
+        Route::patch('/feedback/{feedback}/review', [FeedbackController::class, 'markReviewed'])
+            ->name('feedback.review');
     });
 
 // Student routes
@@ -59,9 +84,26 @@ Route::middleware(['auth', 'verified', 'role:student'])
         Route::get('/dashboard', function () {
             return view('dashboard');
         })->name('dashboard');
+
+        // Student Events
+        Route::get('/events', [EventController::class, 'publicIndex'])
+            ->name('events.index');
+
+        Route::get('/events/{event}', [EventController::class, 'publicShow'])
+            ->name('events.show');
+
+        // Student Feedback
+        Route::get('/feedback', [FeedbackController::class, 'studentIndex'])
+            ->name('feedback.index');
+
+        Route::get('/feedback/create', [FeedbackController::class, 'create'])
+            ->name('feedback.create');
+
+        Route::post('/feedback', [FeedbackController::class, 'store'])
+            ->name('feedback.store');
     });
 
-// Published announcements (accessible only after login and verification)
+// Published announcements
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/announcements', [AnnouncementController::class, 'publicIndex'])
         ->name('public.announcements.index');
