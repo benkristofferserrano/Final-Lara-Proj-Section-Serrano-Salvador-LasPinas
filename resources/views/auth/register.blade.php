@@ -92,17 +92,9 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-between mt-6">
-            <a
-                class="underline text-sm text-gray-600 hover:text-gray-900"
-                href="{{ route('login') }}"
-            >
-                Already registered?
-            </a>
-
-            <x-primary-button>
-                {{ __('Create Account') }}
-            </x-primary-button>
+        <div class="auth-form-actions mt-6">
+            <a class="auth-text-link" href="{{ route('login') }}">Already have an account? Log in</a>
+            <x-primary-button class="auth-submit-button">{{ __('Create Account') }}</x-primary-button>
         </div>
     </form>
 </x-guest-layout>

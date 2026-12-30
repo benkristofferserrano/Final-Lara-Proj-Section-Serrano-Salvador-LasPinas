@@ -3,7 +3,7 @@
         <div class="student-hub-lookup-wrap mx-auto w-full max-w-4xl">
             <div class="student-hub-intro mx-auto mb-8 max-w-2xl text-center">
                 <span class="student-hub-eyebrow"><span aria-hidden="true">✳</span> Official Student Portal</span>
-                <h1>CCIS Student Hub</h1>
+                <h1>BITS Student Hub</h1>
                 <p>Access your real-time college-level clearances, event attendance logs, payment transaction receipts, and equipment borrow status.</p>
             </div>
 
