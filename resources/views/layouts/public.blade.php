@@ -17,10 +17,5 @@
         @yield('content')
     </main>
 
-    <footer class="mt-12 border-t border-orange-100 bg-white">
-        <div class="mx-auto max-w-7xl px-6 py-6 text-center text-sm text-gray-500">
-            School Organization Portal
-        </div>
-    </footer>
 </body>
 </html>

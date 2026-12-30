@@ -65,30 +65,24 @@
         <!-- Password -->
         <div class="mt-4">
             <x-input-label for="password" :value="__('Password')" />
-            <x-text-input
-                id="password"
-                class="block mt-1 w-full"
-                type="password"
-                name="password"
-                required
-                autocomplete="new-password"
-                placeholder="Create a password"
-            />
+            <div class="relative mt-1">
+                <x-text-input id="password" class="block w-full pr-16" type="password" name="password"
+                    required autocomplete="new-password" placeholder="Create a password" />
+                <button type="button" data-password-toggle="password" aria-controls="password" aria-pressed="false"
+                    class="absolute inset-y-0 right-3 my-auto text-sm font-semibold text-indigo-600 hover:text-indigo-800">Show</button>
+            </div>
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
         <!-- Confirm Password -->
         <div class="mt-4">
             <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-            <x-text-input
-                id="password_confirmation"
-                class="block mt-1 w-full"
-                type="password"
-                name="password_confirmation"
-                required
-                autocomplete="new-password"
-                placeholder="Re-enter your password"
-            />
+            <div class="relative mt-1">
+                <x-text-input id="password_confirmation" class="block w-full pr-16" type="password" name="password_confirmation"
+                    required autocomplete="new-password" placeholder="Re-enter your password" />
+                <button type="button" data-password-toggle="password_confirmation" aria-controls="password_confirmation" aria-pressed="false"
+                    class="absolute inset-y-0 right-3 my-auto text-sm font-semibold text-indigo-600 hover:text-indigo-800">Show</button>
+            </div>
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
@@ -97,4 +91,15 @@
             <x-primary-button class="auth-submit-button">{{ __('Create Account') }}</x-primary-button>
         </div>
     </form>
+    <script>
+        document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+            button.addEventListener('click', () => {
+                const input = document.getElementById(button.dataset.passwordToggle);
+                const visible = input.type === 'password';
+                input.type = visible ? 'text' : 'password';
+                button.textContent = visible ? 'Hide' : 'Show';
+                button.setAttribute('aria-pressed', String(visible));
+            });
+        });
+    </script>
 </x-guest-layout>

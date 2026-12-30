@@ -4,6 +4,9 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\StudentHubController;
 use App\Http\Controllers\EventAttendanceController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\FeedbackController;
+use App\Http\Controllers\AdminUserRoleController;
 use App\Models\Announcement;
 use App\Models\Event;
 use Illuminate\Support\Facades\Route;
@@ -89,10 +92,18 @@ Route::middleware(['auth', 'verified', 'role:admin'])
     ->name('admin.')
     ->group(function () {
         Route::get('/dashboard', function () {
-            return view('dashboard');
+            $managedUsers = \App\Models\User::orderBy('name')->get();
+            return view('dashboard', compact('managedUsers'));
         })->name('dashboard');
 
+        Route::patch('/users/{user}/role', [AdminUserRoleController::class, 'update'])->name('users.role.update');
+
         Route::resource('announcements', AnnouncementController::class);
+        Route::resource('events', EventController::class);
+
+        Route::get('/feedback', [FeedbackController::class, 'index'])->name('feedback.index');
+        Route::get('/feedback/{feedback}', [FeedbackController::class, 'show'])->name('feedback.show');
+        Route::patch('/feedback/{feedback}/review', [FeedbackController::class, 'markReviewed'])->name('feedback.review');
     });
 
 // Staff routes
@@ -103,6 +114,12 @@ Route::middleware(['auth', 'verified', 'role:staff'])
         Route::get('/dashboard', function () {
             return view('dashboard');
         })->name('dashboard');
+
+        Route::resource('events', EventController::class);
+        Route::resource('announcements', AnnouncementController::class);
+        Route::get('/feedback', [FeedbackController::class, 'index'])->name('feedback.index');
+        Route::get('/feedback/{feedback}', [FeedbackController::class, 'show'])->name('feedback.show');
+        Route::patch('/feedback/{feedback}/review', [FeedbackController::class, 'markReviewed'])->name('feedback.review');
     });
 
 // Student routes
@@ -113,6 +130,12 @@ Route::middleware(['auth', 'verified', 'role:student'])
         Route::get('/dashboard', function () {
             return view('dashboard');
         })->name('dashboard');
+
+        Route::get('/events', [EventController::class, 'publicIndex'])->name('events.index');
+        Route::get('/events/{event}', [EventController::class, 'publicShow'])->name('events.show');
+        Route::get('/feedback', [FeedbackController::class, 'studentIndex'])->name('feedback.index');
+        Route::get('/feedback/create', [FeedbackController::class, 'create'])->name('feedback.create');
+        Route::post('/feedback', [FeedbackController::class, 'store'])->name('feedback.store');
     });
 
 // Published announcements (accessible only after login and verification)

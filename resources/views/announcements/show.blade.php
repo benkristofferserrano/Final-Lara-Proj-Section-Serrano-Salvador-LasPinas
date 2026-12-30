@@ -34,12 +34,12 @@
                 </div>
 
                 <div class="mt-8 flex gap-3">
-                    <a href="{{ route('admin.announcements.edit', $announcement) }}"
+                    <a href="{{ route((auth()->user()->role === 'staff' ? 'staff' : 'admin') . '.announcements.edit', $announcement) }}"
                        class="bg-orange-600 text-white px-5 py-2 rounded-lg">
                         Edit
                     </a>
 
-                    <a href="{{ route('admin.announcements.index') }}"
+                    <a href="{{ route((auth()->user()->role === 'staff' ? 'staff' : 'admin') . '.announcements.index') }}"
                        class="bg-gray-200 text-gray-700 px-5 py-2 rounded-lg">
                         Back
                     </a>

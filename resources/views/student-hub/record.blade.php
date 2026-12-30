@@ -132,10 +132,10 @@
         .student-record-status.is-pending{background:#fff4df;color:#ad7416}
         .student-record-view-all{display:inline-block;margin-top:8px;color:var(--portal-accent);font-size:9px;font-weight:850;text-decoration:none}
         .student-record-detail-panel{margin-top:14px}
-        .student-record-table-wrap{overflow-x:auto}
-        .student-record-table{width:100%;border-collapse:collapse;text-align:left;font-size:10px}
-        .student-record-table th{border-bottom:1px solid var(--portal-line);padding:10px 9px;color:var(--portal-muted);font-size:8px;letter-spacing:.05em;text-transform:uppercase}
-        .student-record-table td{border-bottom:1px solid var(--portal-line);padding:12px 9px;color:var(--portal-text)}
+        .student-record-table-wrap{overflow-x:auto;border:1px solid var(--portal-line);border-radius:9px}
+        .student-record-table{width:100%;min-width:620px;border-collapse:collapse;text-align:left;font-size:10px}
+        .student-record-table th{border:1px solid var(--portal-line);padding:10px 9px;color:var(--portal-muted);font-size:8px;letter-spacing:.05em;text-align:center;text-transform:uppercase}
+        .student-record-table td{border:1px solid var(--portal-line);padding:12px 9px;color:var(--portal-text)}
         .student-record-table td:first-child{font-weight:800}
         .student-record-table-empty{text-align:center!important;color:var(--portal-muted)!important;padding:25px!important}
         .student-record-pagination{margin-top:12px}

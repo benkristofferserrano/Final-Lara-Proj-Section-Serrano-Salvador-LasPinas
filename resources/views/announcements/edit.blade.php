@@ -9,7 +9,7 @@
         <div class="max-w-4xl mx-auto px-6">
             <div class="bg-white p-8 rounded-xl shadow-sm">
 
-                <form action="{{ route('admin.announcements.update', $announcement) }}" method="POST">
+                <form action="{{ route((auth()->user()->role === 'staff' ? 'staff' : 'admin') . '.announcements.update', $announcement) }}" method="POST">
                     @csrf
                     @method('PUT')
 
@@ -62,7 +62,7 @@
                             Update Announcement
                         </button>
 
-                        <a href="{{ route('admin.announcements.index') }}"
+                        <a href="{{ route((auth()->user()->role === 'staff' ? 'staff' : 'admin') . '.announcements.index') }}"
                             class="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg">
                             Cancel
                         </a>

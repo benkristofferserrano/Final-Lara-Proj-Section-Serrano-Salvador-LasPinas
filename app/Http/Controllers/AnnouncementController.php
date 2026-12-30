@@ -12,7 +12,7 @@ class AnnouncementController extends Controller
     {
         $announcements = Announcement::latest()->paginate(10);
 
-        return view('announcements.index', compact('announcements'));
+        return view('public.announcements.index', compact('announcements'));
     }
 
     public function create()
@@ -34,7 +34,7 @@ class AnnouncementController extends Controller
 
         Announcement::create($validated);
 
-        return redirect()->route('admin.announcements.index')
+        return redirect()->route($this->managementRoute().'.index')
             ->with('success', 'Announcement created successfully.');
     }
 
@@ -68,7 +68,7 @@ class AnnouncementController extends Controller
 
         $announcement->update($validated);
 
-        return redirect()->route('admin.announcements.index')
+        return redirect()->route($this->managementRoute().'.index')
             ->with('success', 'Announcement updated successfully.');
     }
 
@@ -76,17 +76,21 @@ class AnnouncementController extends Controller
     {
         $announcement->delete();
 
-        return redirect()->route('admin.announcements.index')
+        return redirect()->route($this->managementRoute().'.index')
             ->with('success', 'Announcement deleted successfully.');
     }
 
     public function publicIndex()
     {
-        $announcements = Announcement::where('status', 'published')
-            ->whereNotNull('published_at')
-            ->where('published_at', '<=', now())
-            ->latest('published_at')
-            ->paginate(10);
+        $query = Announcement::query();
+
+        if (! in_array(auth()->user()->role, ['admin', 'staff'], true)) {
+            $query->where('status', 'published')
+                ->whereNotNull('published_at')
+                ->where('published_at', '<=', now());
+        }
+
+        $announcements = $query->latest('created_at')->paginate(10);
 
         return view('public.announcements.index', compact('announcements'));
     }
@@ -101,5 +105,9 @@ class AnnouncementController extends Controller
         );
 
         return view('public.announcements.show', compact('announcement'));
+    }
+    private function managementRoute(): string
+    {
+        return auth()->user()->role === 'staff' ? 'staff.announcements' : 'admin.announcements';
     }
 }
