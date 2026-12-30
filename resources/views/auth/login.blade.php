@@ -32,19 +32,22 @@
             </label>
         </div>
 
-        <div class="auth-login-actions mt-5">
+        <div class="auth-form-actions mt-6">
             @if (Route::has('password.request'))
-                <a class="auth-forgot-link" href="{{ route('password.request') }}">{{ __('Forgot your password?') }}</a>
+                <a class="auth-text-link" href="{{ route('password.request') }}">
+                    {{ __('Forgot your password?') }}
+                </a>
             @endif
-
-            <div class="auth-submit-group">
-                @if (Route::has('register'))
-                    <a class="auth-register-link" href="{{ route('register') }}">{{ __('Register') }}</a>
-                @endif
-                <x-primary-button>
-                    {{ __('Log in') }}
-                </x-primary-button>
-            </div>
+            <x-primary-button class="auth-submit-button">
+                {{ __('Log in') }}
+            </x-primary-button>
         </div>
+
+        @if (Route::has('register'))
+            <div class="auth-switch-panel">
+                <span>Don't have a BITS account yet?</span>
+                <a class="auth-outline-link" href="{{ route('register') }}">Create an account <span aria-hidden="true">→</span></a>
+            </div>
+        @endif
     </form>
 </x-guest-layout>

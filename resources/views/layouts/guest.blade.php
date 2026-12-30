@@ -6,7 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ config('app.name', 'BITS Official Portal') }}</title>
-        <script>(() => { document.documentElement.dataset.theme = 'dark'; })();</script>
+        <script>document.documentElement.dataset.theme = 'dark'; document.documentElement.classList.add('bits-dark');</script>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
