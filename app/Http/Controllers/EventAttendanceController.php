@@ -11,56 +11,80 @@ use Illuminate\Validation\ValidationException;
 
 class EventAttendanceController extends Controller
 {
+    private function authorizeStaffOrAdmin(Request $request): void
+    {
+        abort_unless(
+            in_array($request->user()->role, ['admin', 'staff'], true),
+            403
+        );
+    }
+
     public function events(Request $request)
     {
-        abort_unless(in_array($request->user()->role, ['admin', 'staff'], true), 403);
+        $this->authorizeStaffOrAdmin($request);
 
-        $events = Event::withCount('attendances')->latest('starts_at')->get();
+        $events = Event::withCount('attendances')
+            ->latest('start_date')
+            ->get();
+
         return view('attendance.events', compact('events'));
     }
 
-    public function createEvent()
+    public function createEvent(Request $request)
     {
+        $this->authorizeStaffOrAdmin($request);
+
         return view('attendance.create-event');
     }
 
     public function storeEvent(Request $request)
     {
-        abort_unless(in_array($request->user()->role, ['admin', 'staff'], true), 403);
+        $this->authorizeStaffOrAdmin($request);
 
         $data = $request->validate([
             'title' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string', 'max:5000'],
-            'venue' => ['nullable', 'string', 'max:255'],
-            'starts_at' => ['required', 'date'],
-            'ends_at' => ['nullable', 'date', 'after_or_equal:starts_at'],
+            'description' => ['required', 'string', 'max:5000'],
+            'venue' => ['required', 'string', 'max:255'],
+            'start_date' => ['required', 'date'],
+            'end_date' => ['required', 'date', 'after:start_date'],
         ]);
 
-        $data['created_by'] = $request->user()->id;
-        $data['status'] = 'upcoming';
+        $data['user_id'] = $request->user()->id;
+        $data['status'] = 'published';
+
         $event = Event::create($data);
 
-        return redirect()->route('attendance.scanner', $event)->with('success', 'Event created. You can now record attendance.');
+        return redirect()
+            ->route('attendance.scanner', $event)
+            ->with('success', 'Event created. You can now record attendance.');
     }
 
     public function scanner(Request $request, Event $event)
     {
-        abort_unless(in_array($request->user()->role, ['admin', 'staff'], true), 403);
+        $this->authorizeStaffOrAdmin($request);
 
-        $recent = $event->attendances()->with('student')->latest()->limit(12)->get();
+        $recent = $event->attendances()
+            ->with('student')
+            ->latest()
+            ->limit(12)
+            ->get();
+
         return view('attendance.scanner', compact('event', 'recent'));
     }
 
     public function scan(Request $request, Event $event)
     {
-        abort_unless(in_array($request->user()->role, ['admin', 'staff'], true), 403);
+        $this->authorizeStaffOrAdmin($request);
 
         $data = $request->validate([
             'student_number' => ['required', 'string', 'max:30'],
         ]);
 
         $studentNumber = strtoupper(trim($data['student_number']));
-        $student = User::where('student_number', $studentNumber)->where('role', 'student')->first();
+
+        $student = User::where('student_number', $studentNumber)
+            ->where('role', 'student')
+            ->first();
 
         if (!$student) {
             throw ValidationException::withMessages([
@@ -69,20 +93,27 @@ class EventAttendanceController extends Controller
         }
 
         $attendance = DB::transaction(function () use ($event, $student) {
-            $record = EventAttendance::firstOrCreate(
-                ['event_id' => $event->id, 'user_id' => $student->id]
-            );
+            $record = EventAttendance::firstOrCreate([
+                'event_id' => $event->id,
+                'user_id' => $student->id,
+            ]);
 
             if (!$record->time_in) {
                 $record->time_in = now();
                 $record->save();
-                return ['record' => $record, 'action' => 'TIME IN', 'student' => $student];
+
+                return [
+                    'action' => 'TIME IN',
+                ];
             }
 
             if (!$record->time_out) {
                 $record->time_out = now();
                 $record->save();
-                return ['record' => $record, 'action' => 'TIME OUT', 'student' => $student];
+
+                return [
+                    'action' => 'TIME OUT',
+                ];
             }
 
             throw ValidationException::withMessages([
@@ -90,8 +121,13 @@ class EventAttendanceController extends Controller
             ]);
         });
 
-        return redirect()->route('attendance.scanner', $event)
-            ->with('scan_result', $attendance['action'] . ' recorded for ' . $student->name . ' (' . $student->student_number . ').')
+        return redirect()
+            ->route('attendance.scanner', $event)
+            ->with(
+                'scan_result',
+                $attendance['action'] . ' recorded for ' .
+                $student->name . ' (' . $student->student_number . ').'
+            )
             ->with('scan_action', $attendance['action']);
     }
 }
