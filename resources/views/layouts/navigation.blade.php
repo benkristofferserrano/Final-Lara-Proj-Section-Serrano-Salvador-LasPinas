@@ -36,7 +36,8 @@
                          x-show="aboutOpen"
                          @click.outside="aboutOpen = false"
                          x-cloak>
-                        <a href="{{ route('home') }}#about">About BITS</a>
+                        <a href="{{ route('about') }}">About BITS</a>
+                        <a href="{{ route('about') }}#mission">Mission &amp; Vision</a>
                     </div>
                 </div>
 
@@ -135,7 +136,7 @@
     <div class="bits-mobile-nav" x-show="open" x-cloak>
         @auth
             <a href="{{ route('home') }}">Home</a>
-            <a href="{{ route('home') }}#about">About BITS</a>
+            <a href="{{ route('about') }}">About BITS</a>
             <a href="{{ route('public.announcements.index') }}">Announcements</a>
 
             @if ($role === 'student')

@@ -33,8 +33,8 @@
 
                     <div class="bits-dropdown-panel" x-cloak x-show="aboutOpen" x-transition>
                         <small>About BITS</small>
-                        <a href="#about" @click="aboutOpen = false">Organization Overview</a>
-                        <a href="#about" @click="aboutOpen = false">Our Organization</a>
+                        <a href="{{ route('about') }}" @click="aboutOpen = false">Organization Overview</a>
+                        <a href="{{ route('about') }}#mission" @click="aboutOpen = false">Mission &amp; Vision</a>
                     </div>
                 </div>
 
@@ -80,7 +80,7 @@
 
         <div class="bits-container bits-mobile-menu" x-cloak x-show="mobileOpen" x-transition>
             <a href="#top" @click="mobileOpen = false">Home</a>
-            <a href="#about" @click="mobileOpen = false">About BITS</a>
+            <a href="{{ route('about') }}" @click="mobileOpen = false">About BITS</a>
             <a href="#announcements" @click="mobileOpen = false">Announcements</a>
             <a href="#events" @click="mobileOpen = false">Events &amp; Activities</a>
             <a href="#feedback" @click="mobileOpen = false">Feedback</a>
@@ -299,7 +299,10 @@
                 announcements, events, and member updates together in one place.
             </p>
 
-            <a href="#top" class="bits-text-link">Back to Home ↑</a>
+            <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+                <a href="{{ route('about') }}" class="bits-text-link">Learn More About BITS →</a>
+                <a href="#top" class="bits-text-link">Back to Home ↑</a>
+            </div>
         </article>
 
         <!-- Functional Feedback Panel -->
