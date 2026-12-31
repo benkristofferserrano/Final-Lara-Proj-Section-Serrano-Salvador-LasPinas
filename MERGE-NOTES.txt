@@ -1,0 +1,13 @@
+BITS Student Organization Portal - Merge Notes
+
+Base project preserved: SchoolOrgEvents (11)(1).zip
+Added feature source: Final-Lara-Proj-Section-Serrano-Salvador-LasPinas-main.zip
+
+Added: Feedback controller/model/migration/views; Event management controller/views; student public event views; routes and navigation links.
+Preserved: original homepage, HomeController, StudentHubController and views, EventAttendanceController, Event and EventAttendance models, existing migrations, CSS/JS, and original layouts.
+
+Compatibility changes: EventController and event views were adapted to the base project's events schema: created_by, starts_at, ends_at, and statuses upcoming/ongoing/completed. The source project's separate create_events_table migration was intentionally not copied because the base project already creates the events table in 2026_12_29_160100_create_events_and_event_attendances_tables.php. Only the Feedback migration was added.
+
+Security: local .env, Git metadata, dependency folders, and runtime cache/log files were not included. Keep your own .env locally.
+
+After extraction: run composer install if vendor is absent; run php artisan optimize:clear; run php artisan migrate; run php artisan route:list; then test all features. Do not run migrate:fresh on a database containing data.

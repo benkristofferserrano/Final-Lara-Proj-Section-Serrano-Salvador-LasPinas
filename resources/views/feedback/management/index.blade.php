@@ -72,8 +72,8 @@
                             <th scope="col">Date submitted</th>
                             <th scope="col">Student</th>
                             <th scope="col">Feedback subject</th>
-                            <th scope="col">Status</th>
-                            <th scope="col" class="feedback-action-heading">Action</th>
+                            <th scope="col" class="feedback-messages-heading">Messages</th>
+                            <th scope="col" class="feedback-status-heading">Status</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -91,17 +91,16 @@
                                 </td>
                                 <td data-label="Feedback subject">
                                     <span class="feedback-subject">{{ $feedback->subject }}</span>
-                                    <span class="feedback-message-preview">{{ \Illuminate\Support\Str::limit($feedback->message, 92) }}</span>
                                 </td>
-                                <td data-label="Status">
+                                <td data-label="Messages" class="feedback-messages-cell">
+                                    <a class="feedback-view-link" href="{{ route(auth()->user()->role . '.feedback.show', $feedback) }}" aria-label="View feedback from {{ $feedback->user->name ?? 'student' }}: {{ $feedback->subject }}">
+                                        View Details <span aria-hidden="true">→</span>
+                                    </a>
+                                </td>
+                                <td data-label="Status" class="feedback-status-cell">
                                     <span class="feedback-status-badge {{ $feedback->status === 'reviewed' ? 'is-reviewed' : 'is-pending' }}">
                                         <span aria-hidden="true"></span>{{ ucfirst($feedback->status) }}
                                     </span>
-                                </td>
-                                <td data-label="Action" class="feedback-action-cell">
-                                    <a class="feedback-view-link" href="{{ route(auth()->user()->role . '.feedback.show', $feedback) }}" aria-label="View feedback from {{ $feedback->user->name ?? 'student' }}: {{ $feedback->subject }}">
-                                        View details <span aria-hidden="true">→</span>
-                                    </a>
                                 </td>
                             </tr>
                         @empty

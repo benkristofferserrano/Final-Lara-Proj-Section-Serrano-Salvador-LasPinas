@@ -1174,7 +1174,7 @@ html[data-theme="dark"] .portal-events-table-wrap tbody td {
 .feedback-status-badge > span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .feedback-status-badge.is-pending { background: #fff4df; color: #99600d; }
 .feedback-status-badge.is-reviewed { background: #e8f6ed; color: #247347; }
-.feedback-action-heading, .feedback-action-cell { text-align: right !important; }
+.feedback-messages-heading, .feedback-messages-cell, .feedback-status-heading, .feedback-status-cell { text-align: center !important; }
 .feedback-view-link { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid var(--portal-line); border-radius: 8px; color: var(--portal-accent-strong) !important; font-size: 10px; font-weight: 800; text-decoration: none; white-space: nowrap; }
 .feedback-view-link:hover { border-color: var(--portal-accent); background: var(--portal-accent-soft); }
 .feedback-empty-cell { padding: 0 !important; }
