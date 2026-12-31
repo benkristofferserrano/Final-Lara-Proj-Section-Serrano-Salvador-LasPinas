@@ -12,6 +12,7 @@ class FeedbackController extends Controller
     public function studentIndex()
     {
         $feedbacks = Feedback::where('user_id', Auth::id())
+            ->with('repliedBy')
             ->latest()
             ->paginate(10);
 
@@ -41,22 +42,99 @@ class FeedbackController extends Controller
             ->with('success', 'Your feedback was submitted successfully.');
     }
 
-    // Display all feedback for Admin and Staff
-    public function index()
+    // Edit an individual student's own feedback
+    public function edit(Feedback $feedback)
     {
-        $feedbacks = Feedback::with('user')
-            ->latest()
-            ->paginate(10);
+        abort_unless(
+            (int) $feedback->user_id === (int) Auth::id(),
+            403
+        );
 
-        return view('feedback.management.index', compact('feedbacks'));
+        return view('feedback.student.edit', compact('feedback'));
+    }
+
+    // Update an individual student's own feedback
+    public function update(Request $request, Feedback $feedback)
+    {
+        abort_unless(
+            (int) $feedback->user_id === (int) Auth::id(),
+            403
+        );
+
+        $validated = $request->validate([
+            'subject' => 'required|string|max:255',
+            'message' => 'required|string|max:5000',
+        ]);
+
+        $feedback->fill($validated);
+        $feedback->edited_at = now();
+        $feedback->save();
+
+        return redirect()->route('student.feedback.index')
+            ->with('success', 'Your feedback was updated successfully.');
+    }
+
+    // Display and filter all feedback for Admin and Staff
+    public function index(Request $request)
+    {
+        $search = trim((string) $request->query('search', ''));
+        $status = (string) $request->query('status', 'all');
+
+        if (! in_array($status, ['all', 'pending', 'reviewed'], true)) {
+            $status = 'all';
+        }
+
+        $feedbackQuery = Feedback::query()->with('user');
+
+        if ($search !== '') {
+            $feedbackQuery->where(function ($query) use ($search) {
+                $query->where('subject', 'like', '%' . $search . '%')
+                    ->orWhere('message', 'like', '%' . $search . '%')
+                    ->orWhereHas('user', function ($userQuery) use ($search) {
+                        $userQuery->where('name', 'like', '%' . $search . '%');
+                    });
+            });
+        }
+
+        if ($status !== 'all') {
+            $feedbackQuery->where('status', $status);
+        }
+
+        $feedbacks = $feedbackQuery->latest()->paginate(10)->withQueryString();
+
+        $feedbackStats = [
+            'total' => Feedback::count(),
+            'pending' => Feedback::where('status', 'pending')->count(),
+            'reviewed' => Feedback::where('status', 'reviewed')->count(),
+        ];
+
+        return view('feedback.management.index', compact('feedbacks', 'feedbackStats', 'search', 'status'));
     }
 
     // Display an individual feedback submission
     public function show(Feedback $feedback)
     {
-        $feedback->load('user');
+        $feedback->load(['user', 'repliedBy']);
 
         return view('feedback.management.show', compact('feedback'));
+    }
+
+    // Save or update an Admin/Staff reply
+    public function reply(Request $request, Feedback $feedback)
+    {
+        $validated = $request->validate([
+            'reply' => 'required|string|max:5000',
+        ]);
+
+        $feedback->update([
+            'reply' => $validated['reply'],
+            'replied_by' => Auth::id(),
+            'replied_at' => now(),
+        ]);
+
+        return redirect()
+            ->route(Auth::user()->role . '.feedback.show', $feedback)
+            ->with('success', 'Feedback reply saved successfully.');
     }
 
     // Mark feedback as reviewed

@@ -86,6 +86,8 @@ Route::middleware(['auth', 'verified', 'role:admin'])
 
         Route::get('/feedback/{feedback}', [FeedbackController::class, 'show'])
             ->name('feedback.show');
+        Route::patch('/feedback/{feedback}/reply', [FeedbackController::class, 'reply'])
+            ->name('feedback.reply');
 
         Route::patch('/feedback/{feedback}/review', [FeedbackController::class, 'markReviewed'])
             ->name('feedback.review');
@@ -107,6 +109,8 @@ Route::middleware(['auth', 'verified', 'role:staff'])
 
         Route::get('/feedback/{feedback}', [FeedbackController::class, 'show'])
             ->name('feedback.show');
+        Route::patch('/feedback/{feedback}/reply', [FeedbackController::class, 'reply'])
+            ->name('feedback.reply');
 
         Route::patch('/feedback/{feedback}/review', [FeedbackController::class, 'markReviewed'])
             ->name('feedback.review');
@@ -135,6 +139,10 @@ Route::middleware(['auth', 'verified', 'role:student'])
 
         Route::post('/feedback', [FeedbackController::class, 'store'])
             ->name('feedback.store');
+        Route::get('/feedback/{feedback}/edit', [FeedbackController::class, 'edit'])
+            ->name('feedback.edit');
+        Route::patch('/feedback/{feedback}', [FeedbackController::class, 'update'])
+            ->name('feedback.update');
     });
 
 // Published announcements & About page
