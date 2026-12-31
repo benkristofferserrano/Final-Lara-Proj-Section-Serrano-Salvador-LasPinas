@@ -1,0 +1,74 @@
+========================================================================
+BITS OFFICIAL PORTAL - HOW TO RUN THE WEBSITE
+========================================================================
+
+1. REQUIREMENTS
+---------------
+Make sure the following are installed on your computer:
+- PHP 8.2 or higher (with SQLite / PDO_SQLite extension enabled)
+- Composer
+- Node.js & npm
+
+
+2. INSTALLATION & SETUP
+-----------------------
+Open a terminal inside the project root folder and run the following commands:
+
+Step 1: Install PHP dependencies
+    composer install
+
+Step 2: Install JavaScript/CSS dependencies
+    npm install
+
+Step 3: Create the .env file
+  - Windows (Command Prompt):
+      copy .env.example .env
+  - Windows (PowerShell) / Mac / Linux:
+      cp .env.example .env
+
+Step 4: Generate the application key
+    php artisan key:generate
+
+Step 5: Prepare the SQLite database & run migrations + seeders
+  (The .env.example file is pre-configured for SQLite.)
+  - Create an empty file at database/database.sqlite if it does not exist:
+      Windows PowerShell: New-Item -ItemType File -Path database/database.sqlite -Force
+      Mac / Linux:        touch database/database.sqlite
+  - Run migrations and seed default accounts:
+      php artisan migrate --seed
+
+Step 6: Create the storage symlink (for uploaded images)
+    php artisan storage:link
+
+Step 7: Build frontend assets
+    npm run build
+
+
+3. RUNNING THE WEBSITE
+----------------------
+Option A (Standard):
+    php artisan serve
+Then open your browser and go to:
+    http://127.0.0.1:8000
+
+Option B (Development mode with Vite hot-reload):
+    composer run dev
+(Or run "php artisan serve" and "npm run dev" in two separate terminals.)
+
+
+4. DEFAULT ACCOUNTS (FROM SEEDER)
+---------------------------------
+Admin Account:
+    Email:    admin@schoolorg.com
+    Password: Admin@12345
+
+Staff Account:
+    Email:    staff@schoolorg.com
+    Password: Staff@12345
+
+Student Account:
+    You can register a new student account on the Register page (/register).
+    Note: Because MAIL_MAILER=log is set in .env.example, email verification
+    links for newly registered accounts are written to:
+        storage/logs/laravel.log
+========================================================================

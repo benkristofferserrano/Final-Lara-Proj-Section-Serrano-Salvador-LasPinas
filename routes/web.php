@@ -137,8 +137,10 @@ Route::middleware(['auth', 'verified', 'role:student'])
             ->name('feedback.store');
     });
 
-// Published announcements
+// Published announcements & About page
 Route::middleware(['auth', 'verified'])->group(function () {
+    Route::view('/about', 'public.about')->name('about');
+
     Route::get('/announcements', [AnnouncementController::class, 'publicIndex'])
         ->name('public.announcements.index');
 
