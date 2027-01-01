@@ -1,55 +1,84 @@
-
 @extends('layouts.public')
 
 @section('content')
-<div class="max-w-4xl mx-auto px-4 py-10">
+<div class="student-feedback-page">
 
-    <h1 class="text-3xl font-bold mb-2">My Feedback</h1>
+    <div class="student-feedback-heading">
+        <div>
+            <h1>My Feedback</h1>
+            <p>View your submissions and responses from the BITS team.</p>
+        </div>
 
-    <p class="text-gray-600 mb-6">
-        Here you can see the feedback you have submitted.
-    </p>
-
-    <a href="{{ route('student.feedback.create') }}"
-       class="inline-block bg-blue-600 text-white px-5 py-2 rounded mb-6">
-        Submit Feedback
-    </a>
+        <a href="{{ route('student.feedback.create') }}" class="student-feedback-primary">
+            Submit Feedback
+        </a>
+    </div>
 
     @if (session('success'))
-        <div class="bg-green-100 text-green-800 p-4 rounded mb-4">
+        <div class="feedback-alert feedback-alert-success" role="status">
             {{ session('success') }}
         </div>
     @endif
 
     @forelse ($feedbacks as $feedback)
-        <div class="border rounded-lg p-5 mb-4">
+        <article class="student-feedback-card">
 
-            <div class="flex justify-between items-center gap-3">
-                <h2 class="text-xl font-bold">
-                    {{ $feedback->subject }}
-                </h2>
+            <div class="student-feedback-card-heading">
+                <h2>{{ $feedback->subject }}</h2>
 
-                <span class="text-sm font-semibold">
-                    {{ ucfirst($feedback->status) }}
+                <span class="feedback-status-badge {{ $feedback->status === 'reviewed' ? 'is-reviewed' : 'is-pending' }}">
+                    <span aria-hidden="true"></span>{{ ucfirst($feedback->status) }}
                 </span>
             </div>
 
-            <p class="mt-3 whitespace-pre-line">
+            <div class="student-feedback-message">
                 {{ $feedback->message }}
-            </p>
+            </div>
 
-            <p class="text-sm text-gray-500 mt-4">
+            <div class="student-feedback-meta">
                 Submitted: {{ $feedback->created_at->format('F d, Y h:i A') }}
-            </p>
 
-        </div>
+                @if ($feedback->edited_at)
+                    <span class="feedback-edited-note">
+                        Edited: {{ $feedback->edited_at->format('F d, Y h:i A') }}
+                    </span>
+                @endif
+            </div>
+
+            @if ($feedback->reply)
+                <section class="student-feedback-reply">
+                    <h3>Response from BITS</h3>
+
+                    <p>{{ $feedback->reply }}</p>
+
+                    <span>
+                        {{ $feedback->repliedBy->name ?? 'BITS Staff' }}
+                        @if ($feedback->replied_at)
+                            · {{ $feedback->replied_at->format('F d, Y h:i A') }}
+                        @endif
+                    </span>
+                </section>
+            @else
+                <p class="student-feedback-awaiting">
+                    Awaiting response from the BITS team.
+                </p>
+            @endif
+
+            <div class="student-feedback-actions">
+                <a href="{{ route('student.feedback.edit', $feedback) }}" class="student-feedback-secondary">
+                    Edit Feedback
+                </a>
+            </div>
+
+        </article>
     @empty
-        <p class="text-gray-600 border rounded p-5">
-            You have not submitted any feedback yet.
-        </p>
+        <div class="student-feedback-empty">
+            <h2>No feedback submissions yet</h2>
+            <p>Your submitted feedback will appear here.</p>
+        </div>
     @endforelse
 
-    <div class="mt-5">
+    <div class="student-feedback-pagination">
         {{ $feedbacks->links() }}
     </div>
 

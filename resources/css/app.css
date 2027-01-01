@@ -948,3 +948,434 @@ html[data-theme="dark"] .bits-top-nav .bits-nav-dropdown-menu a:active {
         rgba(8, 5, 3, .48) 100%
     );
 }
+
+/* Feedback table: complete row and column separators, with centered headings. */
+.feedback-table th {
+    text-align: center !important;
+    border-right: 1px solid var(--portal-line);
+    border-bottom: 1px solid var(--portal-line);
+}
+.feedback-table th:last-child {
+    border-right: 0;
+}
+.feedback-table td {
+    border-right: 1px solid var(--portal-line);
+    border-bottom: 1px solid var(--portal-line);
+}
+.feedback-table td:last-child {
+    border-right: 0;
+}
+.feedback-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Feedback management: theme-aware administration interface */
+.feedback-page { width: min(100% - 48px, 1180px); margin: 0 auto; padding: 34px 0 58px; color: var(--portal-text); }
+.feedback-page-intro { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
+.feedback-page-intro h1 { margin: 0; color: var(--portal-text); font-size: clamp(22px, 2.5vw, 28px); font-weight: 850; letter-spacing: -.035em; }
+.feedback-page-intro p { margin: 7px 0 0; color: var(--portal-muted); font-size: 13px; }
+.feedback-page-mark { display: grid; width: 50px; height: 50px; flex: 0 0 50px; place-items: center; border: 1px solid var(--portal-line); border-radius: 15px; background: var(--portal-accent-soft); color: var(--portal-accent-strong); font-size: 23px; }
+.feedback-alert { display: flex; align-items: center; gap: 11px; margin: 0 0 20px; padding: 13px 16px; border: 1px solid var(--portal-line); border-radius: 12px; font-size: 13px; font-weight: 650; }
+.feedback-alert-success { border-color: rgba(36, 148, 88, .25); background: #edf8f1; color: #176b3a; }
+.feedback-alert-icon { display: grid; width: 23px; height: 23px; place-items: center; border-radius: 50%; background: #d7f0df; font-weight: 900; }
+.feedback-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-bottom: 22px; }
+.feedback-stat-card { display: flex; min-height: 126px; flex-direction: column; align-items: flex-start; padding: 19px 21px; border: 1px solid var(--portal-line); border-radius: 15px; background: var(--portal-surface); box-shadow: var(--portal-shadow); }
+.feedback-stat-label { color: var(--portal-muted); font-size: 11px; font-weight: 750; }
+.feedback-stat-card strong { margin-top: 7px; color: var(--portal-text); font-size: 29px; font-weight: 850; line-height: 1.1; letter-spacing: -.04em; }
+.feedback-stat-note { margin-top: 7px; color: var(--portal-muted); font-size: 10px; }
+.feedback-stat-pending strong { color: #c47a1a; }
+.feedback-stat-reviewed strong { color: #238451; }
+.feedback-panel, .feedback-detail-card { overflow: hidden; border: 1px solid var(--portal-line); border-radius: 16px; background: var(--portal-surface); box-shadow: var(--portal-shadow); }
+.feedback-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 22px 23px 17px; }
+.feedback-panel-heading h2 { margin: 0; color: var(--portal-text); font-size: 16px; font-weight: 850; }
+.feedback-panel-heading p { margin: 5px 0 0; color: var(--portal-muted); font-size: 11px; }
+.feedback-result-count { padding: 6px 10px; border: 1px solid var(--portal-line); border-radius: 20px; color: var(--portal-muted); font-size: 10px; font-weight: 750; white-space: nowrap; }
+.feedback-toolbar { display: flex; align-items: center; gap: 10px; padding: 0 23px 18px; }
+.feedback-search { display: flex; min-width: 220px; flex: 1; align-items: center; gap: 9px; min-height: 41px; padding: 0 12px; border: 1px solid var(--portal-line); border-radius: 9px; background: var(--portal-surface-2); color: var(--portal-muted); }
+.feedback-search > span { font-size: 20px; line-height: 1; }
+.feedback-search input { width: 100%; min-width: 0; border: 0 !important; outline: 0; background: transparent !important; color: var(--portal-text) !important; box-shadow: none !important; font: inherit; font-size: 11px; }
+.feedback-search input:focus { outline: 0; }
+.feedback-filter-label { color: var(--portal-muted); font-size: 11px; font-weight: 700; }
+.feedback-status-filter { min-height: 41px; padding: 0 30px 0 11px; border: 1px solid var(--portal-line); border-radius: 9px; background: var(--portal-surface) !important; color: var(--portal-text) !important; font: inherit; font-size: 11px; }
+.feedback-filter-button, .feedback-mark-reviewed { display: inline-flex; min-height: 41px; align-items: center; justify-content: center; padding: 0 16px; border: 1px solid var(--portal-accent); border-radius: 9px; background: var(--portal-accent); color: #fff !important; font: inherit; font-size: 11px; font-weight: 800; text-decoration: none; cursor: pointer; transition: background .18s ease, transform .18s ease; }
+.feedback-filter-button:hover, .feedback-mark-reviewed:hover { background: var(--portal-accent-strong); transform: translateY(-1px); }
+.feedback-clear-button { color: var(--portal-muted) !important; font-size: 11px; font-weight: 700; text-decoration: none; }
+.feedback-table-wrap { overflow-x: auto; border-top: 1px solid var(--portal-line); }
+.feedback-table { width: 100%; border-collapse: collapse; text-align: left; }
+.feedback-table th { padding: 14px 17px; background: var(--portal-surface-2); color: var(--portal-muted); font-size: 10px; font-weight: 850; letter-spacing: .055em; text-transform: uppercase; white-space: nowrap; }
+.feedback-table td { padding: 15px 17px; border-top: 1px solid var(--portal-line); color: var(--portal-text); font-size: 11px; vertical-align: middle; }
+.feedback-table tbody tr { transition: background .15s ease; }
+.feedback-table tbody tr:hover { background: var(--portal-surface-2); }
+.feedback-date, .feedback-time, .feedback-subject, .feedback-message-preview { display: block; }
+.feedback-date, .feedback-student-name, .feedback-subject { color: var(--portal-text); font-weight: 750; }
+.feedback-time, .feedback-message-preview { margin-top: 4px; color: var(--portal-muted); font-size: 10px; line-height: 1.45; }
+.feedback-message-preview { max-width: 380px; }
+.feedback-student-cell { display: flex; align-items: center; gap: 9px; min-width: 145px; }
+.feedback-avatar { display: inline-grid; width: 31px; height: 31px; flex: 0 0 31px; place-items: center; border: 1px solid var(--portal-line); border-radius: 50%; background: var(--portal-accent-soft); color: var(--portal-accent-strong); font-size: 12px; font-weight: 850; }
+.feedback-status-badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: 20px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.feedback-status-badge > span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.feedback-status-badge.is-pending { background: #fff4df; color: #99600d; }
+.feedback-status-badge.is-reviewed { background: #e8f6ed; color: #247347; }
+.feedback-messages-heading, .feedback-messages-cell, .feedback-status-heading, .feedback-status-cell { text-align: center !important; }
+.feedback-view-link { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid var(--portal-line); border-radius: 8px; color: var(--portal-accent-strong) !important; font-size: 10px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.feedback-view-link:hover { border-color: var(--portal-accent); background: var(--portal-accent-soft); }
+.feedback-empty-cell { padding: 0 !important; }
+.feedback-empty-state { display: flex; min-height: 220px; flex-direction: column; align-items: center; justify-content: center; padding: 30px 15px; text-align: center; }
+.feedback-empty-icon { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 13px; background: var(--portal-surface-2); color: var(--portal-muted); font-size: 20px; }
+.feedback-empty-state h3 { margin: 13px 0 0; color: var(--portal-text); font-size: 13px; font-weight: 800; }
+.feedback-empty-state p { margin: 5px 0 0; color: var(--portal-muted); font-size: 11px; }
+.feedback-empty-state a { margin-top: 12px; color: var(--portal-accent-strong) !important; font-size: 11px; font-weight: 800; text-decoration: none; }
+.feedback-pagination { padding: 16px 22px; border-top: 1px solid var(--portal-line); }
+.feedback-detail-page { max-width: 960px; }
+.feedback-back-link { display: inline-block; margin: 0 0 17px; color: var(--portal-muted) !important; font-size: 12px; font-weight: 700; text-decoration: none; }
+.feedback-back-link:hover { color: var(--portal-accent-strong) !important; }
+.feedback-detail-card { padding: 27px; }
+.feedback-detail-topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.feedback-detail-topline h1 { margin: 7px 0 0; color: var(--portal-text); font-size: clamp(20px, 3vw, 27px); font-weight: 850; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.feedback-detail-subtitle { margin: 7px 0 0; color: var(--portal-muted); font-size: 11px; }
+.feedback-detail-divider { height: 1px; margin: 23px 0; background: var(--portal-line); }
+.feedback-submitter-block { display: flex; align-items: center; gap: 12px; }
+.feedback-avatar-large { width: 43px; height: 43px; flex-basis: 43px; font-size: 16px; }
+.feedback-submitter-block h2 { margin: 0; color: var(--portal-text); font-size: 13px; font-weight: 850; }
+.feedback-submitter-block p { margin: 3px 0; color: var(--portal-muted); font-size: 11px; }
+.feedback-submitter-block span:not(.feedback-avatar) { color: var(--portal-muted); font-size: 9px; }
+.feedback-message-block { margin-top: 25px; padding: 19px; border: 1px solid var(--portal-line); border-radius: 12px; background: var(--portal-surface-2); }
+.feedback-message-block h2 { margin: 0 0 10px; color: var(--portal-muted); font-size: 10px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+.feedback-message-block p { margin: 0; color: var(--portal-text); font-size: 13px; line-height: 1.8; white-space: pre-line; overflow-wrap: anywhere; }
+.feedback-detail-actions { display: flex; align-items: center; gap: 10px; margin-top: 23px; }
+.feedback-detail-actions form { margin: 0; }
+.feedback-mark-reviewed { min-height: 40px; }
+.feedback-secondary-button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 0 14px; border: 1px solid var(--portal-line); border-radius: 9px; color: var(--portal-text) !important; font-size: 11px; font-weight: 750; text-decoration: none; }
+.feedback-secondary-button:hover { background: var(--portal-surface-2); }
+.feedback-reviewed-note { display: flex; align-items: center; gap: 8px; margin: 0; color: #247347; font-size: 11px; font-weight: 750; }
+html[data-theme="dark"] .feedback-alert-success { border-color: #28523a; background: #192b21; color: #a6e2b8; }
+html[data-theme="dark"] .feedback-alert-icon { background: #254b34; }
+html[data-theme="dark"] .feedback-stat-pending strong { color: #f3bd69; }
+html[data-theme="dark"] .feedback-stat-reviewed strong { color: #82d6a2; }
+html[data-theme="dark"] .feedback-status-badge.is-pending { background: #392d1c; color: #ffd18a; }
+html[data-theme="dark"] .feedback-status-badge.is-reviewed { background: #1d3528; color: #9de0b7; }
+html[data-theme="dark"] .feedback-reviewed-note { color: #9de0b7; }
+@media (max-width: 760px) {
+    .feedback-page { width: min(100% - 30px, 1180px); padding-top: 25px; }
+    .feedback-stat-grid { gap: 9px; }
+    .feedback-stat-card { min-height: 112px; padding: 14px; }
+    .feedback-stat-note { line-height: 1.4; }
+    .feedback-toolbar { flex-wrap: wrap; padding-right: 15px; padding-left: 15px; }
+    .feedback-search { flex-basis: 100%; }
+    .feedback-panel-heading { padding-right: 15px; padding-left: 15px; }
+    .feedback-table { min-width: 760px; }
+}
+@media (max-width: 520px) {
+    .feedback-page-intro { align-items: flex-start; }
+    .feedback-page-intro p { max-width: 270px; line-height: 1.55; }
+    .feedback-page-mark { width: 42px; height: 42px; flex-basis: 42px; }
+    .feedback-stat-grid { grid-template-columns: 1fr; }
+    .feedback-stat-card { min-height: auto; }
+    .feedback-stat-note { margin-top: 4px; }
+    .feedback-panel-heading { align-items: flex-start; flex-direction: column; }
+    .feedback-filter-label { margin-left: 2px; }
+    .feedback-detail-card { padding: 19px; }
+    .feedback-detail-topline { flex-direction: column; }
+    .feedback-detail-actions { align-items: stretch; flex-direction: column; }
+    .feedback-detail-actions form, .feedback-mark-reviewed, .feedback-secondary-button { width: 100%; }
+}
+
+/* Student feedback reply and edit additions */
+
+/* Student feedback reply and edit additions */
+.feedback-edited-note {
+    display: block;
+    margin-top: 5px;
+    color: var(--portal-muted);
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.feedback-reply-display,
+.feedback-reply-editor {
+    margin-top: 22px;
+    padding: 19px;
+    border: 1px solid var(--portal-line);
+    border-radius: 12px;
+    background: var(--portal-surface-2);
+}
+
+.feedback-reply-display h2,
+.feedback-reply-editor h2 {
+    margin: 0 0 9px;
+    color: var(--portal-text);
+    font-size: 13px;
+    font-weight: 850;
+}
+
+.feedback-reply-display > p {
+    color: var(--portal-text);
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.feedback-reply-meta,
+.feedback-reply-editor > p {
+    margin-top: 10px;
+    color: var(--portal-muted);
+    font-size: 11px;
+}
+
+.feedback-form-label,
+.student-feedback-field label {
+    display: block;
+    margin: 13px 0 7px;
+    color: var(--portal-text);
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.feedback-reply-editor textarea,
+.student-feedback-field input,
+.student-feedback-field textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 11px 12px;
+    border: 1px solid var(--portal-line);
+    border-radius: 9px;
+    background: var(--portal-surface);
+    color: var(--portal-text);
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.feedback-reply-editor textarea,
+.student-feedback-field textarea {
+    resize: vertical;
+}
+
+.feedback-reply-editor textarea:focus,
+.student-feedback-field input:focus,
+.student-feedback-field textarea:focus {
+    border-color: var(--portal-accent);
+    outline: 2px solid var(--portal-accent-soft);
+}
+
+.feedback-reply-editor button {
+    margin-top: 13px;
+}
+
+.feedback-form-error {
+    margin-top: 6px;
+    color: #c0392b;
+    font-size: 11px;
+}
+
+.student-feedback-page {
+    width: min(100% - 40px, 900px);
+    margin: 0 auto;
+    padding: 38px 0 60px;
+    color: var(--portal-text);
+}
+
+.student-feedback-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.student-feedback-heading h1,
+.student-feedback-form-card h1 {
+    color: var(--portal-text);
+    font-size: 26px;
+    font-weight: 850;
+    letter-spacing: -.035em;
+}
+
+.student-feedback-heading p,
+.student-feedback-form-card > p {
+    margin-top: 6px;
+    color: var(--portal-muted);
+    font-size: 12px;
+}
+
+.student-feedback-card,
+.student-feedback-form-card,
+.student-feedback-empty {
+    margin-bottom: 18px;
+    padding: 22px;
+    border: 1px solid var(--portal-line);
+    border-radius: 15px;
+    background: var(--portal-surface);
+    box-shadow: var(--portal-shadow);
+}
+
+.student-feedback-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.student-feedback-card-heading h2 {
+    color: var(--portal-text);
+    font-size: 16px;
+    font-weight: 850;
+    overflow-wrap: anywhere;
+}
+
+.student-feedback-message {
+    margin-top: 17px;
+    color: var(--portal-text);
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.student-feedback-meta {
+    margin-top: 14px;
+    color: var(--portal-muted);
+    font-size: 10px;
+}
+
+.student-feedback-reply {
+    margin-top: 19px;
+    padding: 16px;
+    border: 1px solid var(--portal-line);
+    border-left: 3px solid var(--portal-accent);
+    border-radius: 10px;
+    background: var(--portal-surface-2);
+}
+
+.student-feedback-reply h3 {
+    color: var(--portal-text);
+    font-size: 12px;
+    font-weight: 850;
+}
+
+.student-feedback-reply p {
+    margin-top: 8px;
+    color: var(--portal-text);
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.student-feedback-reply span,
+.student-feedback-awaiting {
+    display: block;
+    margin-top: 10px;
+    color: var(--portal-muted);
+    font-size: 10px;
+}
+
+.student-feedback-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 17px;
+}
+
+.student-feedback-primary,
+.student-feedback-secondary {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 15px;
+    border: 1px solid var(--portal-accent);
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.student-feedback-primary {
+    background: var(--portal-accent);
+    color: white !important;
+}
+
+.student-feedback-secondary {
+    border-color: var(--portal-line);
+    background: var(--portal-surface);
+    color: var(--portal-text) !important;
+}
+
+.student-feedback-primary:hover {
+    background: var(--portal-accent-strong);
+}
+
+.student-feedback-secondary:hover {
+    background: var(--portal-surface-2);
+}
+
+.student-feedback-field {
+    margin-top: 18px;
+}
+
+.student-feedback-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.student-feedback-empty {
+    text-align: center;
+}
+
+.student-feedback-empty h2 {
+    color: var(--portal-text);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.student-feedback-empty p {
+    margin-top: 6px;
+    color: var(--portal-muted);
+    font-size: 12px;
+}
+
+.student-feedback-pagination {
+    margin-top: 18px;
+}
+
+html[data-theme="dark"] .feedback-edited-note,
+html[data-theme="dark"] .feedback-reply-meta {
+    color: var(--portal-muted);
+}
+
+@media (max-width: 600px) {
+    .student-feedback-page {
+        width: min(100% - 28px, 900px);
+        padding-top: 25px;
+    }
+
+    .student-feedback-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .student-feedback-heading .student-feedback-primary {
+        width: 100%;
+    }
+
+    .student-feedback-card,
+    .student-feedback-form-card {
+        padding: 17px;
+    }
+
+    .student-feedback-card-heading {
+        flex-direction: column;
+    }
+
+    .student-feedback-form-actions {
+        flex-direction: column;
+    }
+
+    .student-feedback-form-actions > * {
+        width: 100%;
+    }
+}

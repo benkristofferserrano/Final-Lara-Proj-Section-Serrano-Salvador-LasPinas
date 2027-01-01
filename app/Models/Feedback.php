@@ -12,10 +12,27 @@ class Feedback extends Model
         'subject',
         'message',
         'status',
+        'reply',
+        'replied_by',
+        'replied_at',
+        'edited_at',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'replied_at' => 'datetime',
+            'edited_at' => 'datetime',
+        ];
+    }
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function repliedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'replied_by');
     }
 }
