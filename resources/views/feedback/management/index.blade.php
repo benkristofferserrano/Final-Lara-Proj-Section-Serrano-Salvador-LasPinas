@@ -82,6 +82,11 @@
                                 <td data-label="Date submitted">
                                     <span class="feedback-date">{{ $feedback->created_at->format('M d, Y') }}</span>
                                     <span class="feedback-time">{{ $feedback->created_at->format('h:i A') }}</span>
+                                    @if ($feedback->edited_at)
+                                        <span class="feedback-edited-note">
+                                            Edited {{ $feedback->edited_at->format('M d, Y h:i A') }}
+                                        </span>
+                                    @endif
                                 </td>
                                 <td data-label="Student">
                                     <div class="feedback-student-cell">

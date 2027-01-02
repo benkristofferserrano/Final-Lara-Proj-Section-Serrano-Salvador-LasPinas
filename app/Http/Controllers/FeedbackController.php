@@ -12,6 +12,7 @@ class FeedbackController extends Controller
     public function studentIndex()
     {
         $feedbacks = Feedback::where('user_id', Auth::id())
+            ->with('repliedBy')
             ->latest()
             ->paginate(10);
 
@@ -39,6 +40,38 @@ class FeedbackController extends Controller
 
         return redirect()->route('student.feedback.index')
             ->with('success', 'Your feedback was submitted successfully.');
+    }
+
+    // Edit an individual student's own feedback
+    public function edit(Feedback $feedback)
+    {
+        abort_unless(
+            (int) $feedback->user_id === (int) Auth::id(),
+            403
+        );
+
+        return view('feedback.student.edit', compact('feedback'));
+    }
+
+    // Update an individual student's own feedback
+    public function update(Request $request, Feedback $feedback)
+    {
+        abort_unless(
+            (int) $feedback->user_id === (int) Auth::id(),
+            403
+        );
+
+        $validated = $request->validate([
+            'subject' => 'required|string|max:255',
+            'message' => 'required|string|max:5000',
+        ]);
+
+        $feedback->fill($validated);
+        $feedback->edited_at = now();
+        $feedback->save();
+
+        return redirect()->route('student.feedback.index')
+            ->with('success', 'Your feedback was updated successfully.');
     }
 
     // Display and filter all feedback for Admin and Staff
@@ -81,9 +114,27 @@ class FeedbackController extends Controller
     // Display an individual feedback submission
     public function show(Feedback $feedback)
     {
-        $feedback->load('user');
+        $feedback->load(['user', 'repliedBy']);
 
         return view('feedback.management.show', compact('feedback'));
+    }
+
+    // Save or update an Admin/Staff reply
+    public function reply(Request $request, Feedback $feedback)
+    {
+        $validated = $request->validate([
+            'reply' => 'required|string|max:5000',
+        ]);
+
+        $feedback->update([
+            'reply' => $validated['reply'],
+            'replied_by' => Auth::id(),
+            'replied_at' => now(),
+        ]);
+
+        return redirect()
+            ->route(Auth::user()->role . '.feedback.show', $feedback)
+            ->with('success', 'Feedback reply saved successfully.');
     }
 
     // Mark feedback as reviewed
